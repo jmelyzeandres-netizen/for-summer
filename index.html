@@ -4,177 +4,539 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>for my summer</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
 :root {
   --sage: #8c9b7b;
   --dark: #53634d;
   --light: #e6eadc;
   --cream: #faf8ed;
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 body {
-  min-height: 100vh;
   background: var(--light);
-  font-family: 'Caveat', cursive;
   color: var(--dark);
-  padding: 25px 16px;
+  font-family: 'Caveat', cursive;
+  padding: 24px 15px;
 }
+
 .container {
-  width: 100%;
   max-width: 480px;
   margin: auto;
+  padding: 25px 18px;
   background: var(--cream);
   border: 2px solid #a9b39a;
   border-radius: 22px;
-  padding: 25px 20px;
   box-shadow: 0 10px 30px #69785b22;
-  animation: appear 1s ease;
 }
+
 .intro {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
+
 .subtitle {
+  color: #98a38a;
   font-size: 22px;
   letter-spacing: 2px;
-  color: #98a38a;
-  margin-bottom: 12px;
 }
+
 h1 {
   font-size: 45px;
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 12px;
+  margin: 8px 0;
 }
+
 .intro p {
   font-size: 24px;
 }
-.photo {
+
+#bouquet {
   width: 100%;
-  max-width: 330px;
-  max-height: 350px;
-  object-fit: cover;
-  border-radius: 16px;
-  border: 2px solid #c4cbb7;
-  display: block;
-  margin: 20px auto;
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f4f3e9;
+  touch-action: none;
 }
+
+#bouquet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.instruction {
+  text-align: center;
+  font-size: 19px;
+  color: #89977a;
+  margin: 10px 0 25px;
+}
+
 .letter {
   background: #fffdf5;
   border: 1px dashed #aab69a;
   border-radius: 12px;
   padding: 25px 20px;
-  margin-top: 25px;
   box-shadow: 0 5px 15px #8b9a7520;
 }
+
 .letter h2 {
   text-align: center;
   font-size: 34px;
   margin-bottom: 20px;
 }
+
 .letter p {
   font-size: 22px;
   line-height: 1.65;
   white-space: pre-line;
 }
+
 .signature {
   text-align: right;
   margin-top: 22px;
   font-size: 29px;
   font-style: italic;
 }
-button {
-  display: block;
-  margin: 25px auto 10px;
-  border: none;
-  background: var(--sage);
-  color: white;
-  border-radius: 30px;
-  padding: 12px 28px;
-  font-family: 'Caveat', cursive;
-  font-size: 23px;
-  cursor: pointer;
-  transition: .25s;
-}
-button:hover {
-  background: var(--dark);
-}
+
 footer {
   text-align: center;
   color: #9aa68d;
   font-size: 19px;
   margin-top: 25px;
 }
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
+
+@media (max-width: 380px) {
+  #bouquet {
+    height: 330px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .letter p {
+    font-size: 20px;
   }
 }
 </style>
-</head>
-<body>
-<div class="container">
-  <div class="intro">
-    <p class="subtitle">A LITTLE GIFT FOR YOU</p>
-    <h1>happy new year, summer</h1>
-    <p>another year with my favorite girl</p>
-  </div>
-  <!-- Replace with your bouquet photo -->
-  <img class="photo" src="bouquet.jpg" alt="A bouquet of flowers">
-  <!-- Optional personal photo -->
-  <img class="photo" src="photo1.jpg" alt="A special memory">
-  <div class="letter">
-    <h2>to my baby,</h2>
-    <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
-i don’t know what 2027 has in store for us, but i hope this year is gentle with you. i hope you get to discover more of yourself, find your way back to the things you’ve always wanted to try, and feel a little more at ease with where you are. i know you don’t ask for much, but you deserve good things even on days when it’s difficult to believe that you do. there’s so much more to you, and i hope this year gives you more room to see that for yourself.
-and while you’re figuring out all the things in your life, i hope you know that i’ll always be proud of you, baby. you mean so much to me, and mahal na mahal kita.
-hopefully we’ll have a lot more memories to make and a lot less distance between us!
-i love you so much, summer. happy new year!</p>
-    <div class="signature">
-      love, jul
-    </div>
-  </div>
-  <button onclick="celebrate()">
-    sending u lots of love
-  </button>
-  <footer>
-    made with love, just for you.
-  </footer>
-</div>
-<script>
-function celebrate() {
-  const symbols = ['*', '+', '·'];
-  for (let i = 0; i < 35; i++) {
-    const item = document.createElement('div');
-    item.style.position = 'fixed';
-    item.style.bottom = '-30px';
-    item.style.pointerEvents = 'none';
-    item.style.color = '#8c9b7b';
-    item.style.zIndex = '10';
-    item.style.left = Math.random() * 100 + 'vw';
-    item.style.fontSize = (15 + Math.random() * 20) + 'px';
-    item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    item.animate([
-      { transform: 'translateY(0)', opacity: 1 },
-      { transform: 'translateY(-100vh)', opacity: 0 }
-    ], {
-      duration: 4000 + Math.random() * 2000,
-      easing: 'linear'
-    });
-    document.body.appendChild(item);
-    setTimeout(() => item.remove(), 6500);
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   }
 }
 </script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="intro">
+    <div class="subtitle">A LITTLE GIFT FOR YOU</div>
+    <h1>happy new year, summer</h1>
+    <p>another year with my favorite girl</p>
+  </div>
+
+  <div id="bouquet"></div>
+
+  <div class="instruction">
+    drag to rotate · pinch to zoom
+  </div>
+
+  <div class="letter">
+
+    <h2>to my baby,</h2>
+
+    <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
+
+i don’t know what 2027 has in store for us, but i hope this year is gentle with you. i hope you get to discover more of yourself, find your way back to the things you’ve always wanted to try, and feel a little more at ease with where you are. i know you don’t ask for much, but you deserve good things even on days when it’s difficult to believe that you do. there’s so much more to you, and i hope this year gives you more room to see that for yourself.
+
+and while you’re figuring out all the things in your life, i hope you know that i’ll always be proud of you, baby. you mean so much to me, and mahal na mahal kita.
+
+hopefully we’ll have a lot more memories to make and a lot less distance between us!
+
+i love you so much, summer. happy new year!</p>
+
+    <div class="signature">
+      love, jul
+    </div>
+
+  </div>
+
+  <footer>
+    made with love, just for you.
+  </footer>
+
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const holder = document.getElementById('bouquet');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f4f3e9');
+
+const camera = new THREE.PerspectiveCamera(
+  38,
+  holder.clientWidth / holder.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.set(0, 1.1, 7.5);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: false
+});
+
+renderer.setSize(holder.clientWidth, holder.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+holder.appendChild(renderer.domElement);
+
+// LIGHTING
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
+sunlight.position.set(4, 6, 5);
+scene.add(sunlight);
+
+const softLight = new THREE.DirectionalLight(0xe2ead9, 1.2);
+softLight.position.set(-4, 2, -3);
+scene.add(softLight);
+
+// MATERIALS
+
+const white = new THREE.MeshStandardMaterial({
+  color: '#fffdf5',
+  roughness: 0.8
+});
+
+const cream = new THREE.MeshStandardMaterial({
+  color: '#f0e6cf',
+  roughness: 0.85
+});
+
+const yellow = new THREE.MeshStandardMaterial({
+  color: '#e5bd65',
+  roughness: 0.8
+});
+
+const green = new THREE.MeshStandardMaterial({
+  color: '#718866',
+  roughness: 0.8
+});
+
+const lightGreen = new THREE.MeshStandardMaterial({
+  color: '#9aaa83',
+  roughness: 0.8
+});
+
+const wrapMaterial = new THREE.MeshStandardMaterial({
+  color: '#aab69a',
+  roughness: 0.9,
+  side: THREE.DoubleSide
+});
+
+const ribbonMaterial = new THREE.MeshStandardMaterial({
+  color: '#617454',
+  roughness: 0.7
+});
+
+// BOUQUET GROUP
+
+const bouquet = new THREE.Group();
+scene.add(bouquet);
+
+// FLOWER CREATOR
+
+function createFlower(x, y, z, size = 1, type = 'daisy') {
+
+  const flower = new THREE.Group();
+
+  flower.position.set(x, y, z);
+  flower.scale.setScalar(size);
+
+  const petalCount = type === 'tulip' ? 6 : 10;
+
+  for (let i = 0; i < petalCount; i++) {
+
+    const angle = (i / petalCount) * Math.PI * 2;
+
+    const petal = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 16, 12),
+      type === 'tulip' ? cream : white
+    );
+
+    const radius = type === 'tulip' ? 0.16 : 0.23;
+
+    petal.scale.set(
+      type === 'tulip' ? 0.14 : 0.105,
+      type === 'tulip' ? 0.25 : 0.085,
+      type === 'tulip' ? 0.20 : 0.25
+    );
+
+    petal.position.set(
+      Math.sin(angle) * radius,
+      type === 'tulip' ? 0.03 : 0,
+      Math.cos(angle) * radius
+    );
+
+    petal.rotation.y = angle;
+    petal.rotation.x = type === 'tulip' ? -0.25 : 0;
+
+    flower.add(petal);
+  }
+
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(
+      type === 'tulip' ? 0.12 : 0.105,
+      20,
+      20
+    ),
+    type === 'tulip' ? white : yellow
+  );
+
+  center.position.y = 0.035;
+  flower.add(center);
+
+  bouquet.add(flower);
+}
+
+// STEM CREATOR
+
+function createStem(x, z, height, flowerY) {
+
+  const start = new THREE.Vector3(x * 0.45, -1.65, z * 0.45);
+  const end = new THREE.Vector3(x, flowerY - 0.12, z);
+
+  const direction = new THREE.Vector3()
+    .subVectors(end, start);
+
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      0.025, 0.035, direction.length(), 8
+    ),
+    green
+  );
+
+  stem.position.copy(start).add(end).multiplyScalar(0.5);
+  stem.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    direction.clone().normalize()
+  );
+
+  bouquet.add(stem);
+
+  // LEAVES
+
+  for (let i = 0; i < 2; i++) {
+
+    const leaf = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 12, 12),
+      i === 0 ? green : lightGreen
+    );
+
+    leaf.scale.set(0.09, 0.28, 0.045);
+
+    leaf.position.set(
+      x * 0.55 + (i === 0 ? 0.12 : -0.12),
+      -0.95 + i * 0.35,
+      z * 0.55
+    );
+
+    leaf.rotation.z = i === 0 ? -0.65 : 0.65;
+
+    bouquet.add(leaf);
+  }
+}
+
+// ARRANGE THE FLOWERS
+
+const flowers = [
+  [-0.75, 1.15, 0.0, 0.85, 'daisy'],
+  [ 0.00, 1.75, 0.0, 0.95, 'tulip'],
+  [ 0.72, 1.2, 0.0, 0.85, 'daisy'],
+  [-0.35, 0.85, 0.45, 0.85, 'tulip'],
+  [ 0.42, 0.95, 0.40, 0.9, 'daisy'],
+  [-0.95, 0.65, -0.15, 0.75, 'daisy'],
+  [ 0.95, 0.7, -0.1, 0.75, 'tulip'],
+  [ 0.0, 1.15, -0.35, 0.75, 'daisy'],
+  [-0.55, 1.55, -0.3, 0.7, 'tulip']
+];
+
+flowers.forEach(([x, y, z, size, type]) => {
+
+  createStem(x, z, y, y);
+  createFlower(x, y, z, size, type);
+
+});
+
+// WRAPPING PAPER
+
+const wrapper = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    0.45, 0.95, 1.45, 32, 1, false
+  ),
+  wrapMaterial
+);
+
+wrapper.position.set(0, -1.45, 0);
+bouquet.add(wrapper);
+
+// PAPER FOLDS
+
+for (let i = 0; i < 5; i++) {
+
+  const fold = new THREE.Mesh(
+    new THREE.ConeGeometry(0.5, 1.5, 4, 1, true),
+    cream
+  );
+
+  fold.position.set(
+    Math.sin(i * Math.PI * 2 / 5) * 0.18,
+    -1.4,
+    Math.cos(i * Math.PI * 2 / 5) * 0.18
+  );
+
+  fold.rotation.y = i * Math.PI * 2 / 5;
+  bouquet.add(fold);
+}
+
+// RIBBON KNOT
+
+const knot = new THREE.Mesh(
+  new THREE.SphereGeometry(0.14, 20, 20),
+  ribbonMaterial
+);
+
+knot.position.set(0, -1.35, 0.88);
+bouquet.add(knot);
+
+// RIBBON LOOPS
+
+for (let i = 0; i < 2; i++) {
+
+  const loop = new THREE.Mesh(
+    new THREE.TorusGeometry(0.22, 0.055, 12, 24),
+    ribbonMaterial
+  );
+
+  loop.position.set(i === 0 ? -0.22 : 0.22, -1.35, 0.88);
+  loop.rotation.z = i === 0 ? -0.35 : 0.35;
+
+  bouquet.add(loop);
+}
+
+// RIBBON TAILS
+
+for (let i = 0; i < 2; i++) {
+
+  const tail = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 0.45, 0.035),
+    ribbonMaterial
+  );
+
+  tail.position.set(
+    i === 0 ? -0.12 : 0.12,
+    -1.65,
+    0.9
+  );
+
+  tail.rotation.z = i === 0 ? -0.2 : 0.2;
+
+  bouquet.add(tail);
+}
+
+// FLOOR
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(2.3, 48),
+  new THREE.MeshStandardMaterial({
+    color: '#eeeddf',
+    roughness: 1
+  })
+);
+
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2.2;
+bouquet.add(floor);
+
+// INTERACTIVE CONTROLS
+
+const controls = new OrbitControls(
+  camera,
+  renderer.domElement
+);
+
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+
+controls.enableRotate = true;
+controls.enableZoom = true;
+controls.enablePan = false;
+
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.2;
+
+controls.minDistance = 4.5;
+controls.maxDistance = 10;
+
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.minPolarAngle = Math.PI * 0.15;
+
+// CENTER THE BOUQUET
+
+controls.target.set(0, 0, 0);
+controls.update();
+
+// RESIZE
+
+function resize() {
+
+  const width = holder.clientWidth;
+  const height = holder.clientHeight;
+
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height);
+
+}
+
+window.addEventListener('resize', resize);
+
+// ANIMATION
+
+function animate() {
+
+  requestAnimationFrame(animate);
+
+  controls.update();
+
+  renderer.render(scene, camera);
+
+}
+
+animate();
+
+</script>
+
 </body>
 </html>
