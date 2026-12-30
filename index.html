@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,13 +14,13 @@
   --dark: #456486;
   --light: #e5edf6;
   --cream: #faf8ed;
-  --envelope: #9bb8d8;
-  --envelope-dark: #6f94bd;
-  --envelope-light: #c3d5e8;
-  --ink: #456486;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   background: var(--light);
@@ -38,8 +39,15 @@ body {
   box-shadow: 0 10px 30px #526f9222;
 }
 
-.intro { text-align: center; margin-bottom: 12px; }
-h1 { font-size: 45px; margin: 8px 0; }
+.intro {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 45px;
+  margin: 8px 0;
+}
 
 #bouquet {
   width: 100%;
@@ -51,7 +59,11 @@ h1 { font-size: 45px; margin: 8px 0; }
   touch-action: none;
 }
 
-#bouquet canvas { display: block; width: 100%; height: 100%; }
+#bouquet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
 .instruction {
   text-align: center;
@@ -61,6 +73,7 @@ h1 { font-size: 45px; margin: 8px 0; }
 }
 
 /* ENVELOPE */
+
 .envelope-area {
   width: 100%;
   display: flex;
@@ -79,7 +92,9 @@ h1 { font-size: 45px; margin: 8px 0; }
   transform-style: preserve-3d;
 }
 
-.envelope:hover:not(.open) { transform: translateY(-5px); }
+.envelope:hover:not(.open) {
+  transform: translateY(-5px);
+}
 
 .envelope-back {
   position: absolute;
@@ -176,9 +191,19 @@ h1 { font-size: 45px; margin: 8px 0; }
   transition: opacity .3s,transform .4s;
 }
 
-.envelope.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-.envelope.open .seal { opacity: 0; transform: translate(-50%,-50%) scale(.5); }
-.envelope.open .mini-letter { transform: translateY(-135px); }
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.5);
+}
+
+.envelope.open .mini-letter {
+  transform: translateY(-135px);
+}
 
 .tap-hint {
   color: #7899bd;
@@ -189,80 +214,78 @@ h1 { font-size: 45px; margin: 8px 0; }
   animation: pulse 2s infinite;
 }
 
-@keyframes pulse { 50% { opacity: .5; } }
+@keyframes pulse {
+  50% { opacity: .5; }
+}
 
 /* LETTER */
+
 .letter-wrapper {
-  width: min(650px,94vw);
+  width: 100%;
   display: none;
   margin: 10px auto 35px;
   opacity: 0;
   transform: translateY(25px);
-  transition: opacity 1s ease,transform 1s ease;
+  transition: opacity 1s ease, transform 1s ease;
 }
 
-.letter-wrapper.show { display: block; opacity: 1; transform: translateY(0); }
+.letter-wrapper.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .letter {
   position: relative;
   background:
-    radial-gradient(ellipse at top left,#fffefa,transparent 70%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 34px,
+      #dce5ef 35px,
+      transparent 36px
+    ),
     #fffdf5;
-  color: var(--ink);
-  padding: 45px clamp(20px,6vw,38px);
   border: 1px solid #d4dce7;
-  border-radius: 3px;
-  box-shadow: 0 3px 5px #45648612, 0 15px 35px rgba(69,100,134,.18);
-  overflow: hidden;
+  padding: 28px 23px 30px;
+  box-shadow:
+    0 3px 5px #45648612,
+    0 10px 20px #45648618;
+  transform: rotate(-0.4deg);
 }
 
-.letter::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(115,145,180,.25);
-  pointer-events: none;
-}
+/* DATE */
 
 .letter-date {
   text-align: right;
   font-family: 'Caveat', cursive;
-  font-size: 19px;
+  font-size: 20px;
   color: #7899bd;
   margin-bottom: 30px;
 }
 
-.letter-greeting {
+/* LETTER CONTENT */
+
+.letter h2 {
   text-align: left;
-  font-family: 'Caveat', cursive;
-  font-size: 29px;
+  font-size: 25px;
   font-weight: 700;
   margin-bottom: 20px;
-  color: #456486;
 }
 
-.letter-body {
-  font-family: 'Caveat', cursive;
+.letter p {
   font-size: 22px;
   line-height: 1.65;
   white-space: pre-line;
-  color: #456486;
   text-align: justify;
 }
 
-.letter-signature {
+.signature {
   text-align: right;
-  margin-top: 25px;
-  font-family: 'Caveat', cursive;
-  font-size: 24px;
+  margin-top: 22px;
+  font-size: 25px;
+  font-weight: 700;
   font-style: italic;
-  color: #456486;
-}
-
-.letter-signature strong {
-  display: block;
-  font-size: 29px;
-  font-style: normal;
 }
 
 .letter-bottom {
@@ -270,14 +293,11 @@ h1 { font-size: 45px; margin: 8px 0; }
   padding-top: 12px;
   border-top: 1px solid #d1dce9;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   color: #8ba6c5;
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-size: 23px;
 }
-
-.letter-bottom span:last-child { font-size: 20px; }
 
 footer {
   text-align: center;
@@ -287,19 +307,38 @@ footer {
 }
 
 @media (max-width: 500px) {
-  .envelope { height: 190px; }
-  .letter { padding-top: 38px; padding-bottom: 38px; }
+  .envelope {
+    height: 190px;
+  }
 }
 
 @media (max-width: 380px) {
-  #bouquet { height: 330px; }
-  .letter { padding-left: 17px; padding-right: 17px; }
-  .letter-body { font-size: 20px; }
+  #bouquet {
+    height: 330px;
+  }
+
+  .letter {
+    padding: 23px 17px 25px;
+  }
+
+  .letter p {
+    font-size: 20px;
+  }
 }
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 
 <body>
+
 <div class="container">
 
   <div class="intro">
@@ -312,26 +351,33 @@ footer {
     drag to rotate · pinch to zoom
   </div>
 
+  <!-- ENVELOPE -->
+
   <div class="envelope-area">
     <div class="envelope" id="envelope" onclick="openLetter()">
       <div class="envelope-back"></div>
-      <div class="mini-letter">
-        <span>a letter for my summer ♡</span>
-      </div>
+
       <div class="envelope-pocket"></div>
       <div class="envelope-flap"></div>
       <div class="seal">♡</div>
     </div>
   </div>
 
-  <p class="tap-hint" id="tapHint">tap the envelope to open ♡</p>
+  <p class="tap-hint" id="tapHint">tap the envelope to open</p>
+
+  <!-- LETTER -->
 
   <div class="letter-wrapper" id="letterWrapper">
-    <div class="letter">
-      <p class="letter-date">December 31, 2026</p>
-      <h2 class="letter-greeting">to my baby,</h2>
 
-      <div class="letter-body">i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
+    <div class="letter">
+
+      <div class="letter-date">
+        December 31, 2026
+      </div>
+
+      <h2>to my baby,</h2>
+
+      <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
 
 i don’t know what 2027 has in store for us, but i hope this year is gentle with you. i hope you get to discover more of yourself, find your way back to the things you’ve always wanted to try, and feel a little more at ease with where you are. i know you don’t ask for much, but you deserve good things even on days when it’s difficult for you to believe that you do. there’s so much more to you, and i hope this year gives you more room to see that for yourself.
 
@@ -339,26 +385,26 @@ and while you’re figuring out all the things in your life, i hope you know tha
 
 hopefully we’ll have a lot more memories to make and a lot less distance between us!
 
-i love you so much, baby. happy new year!</div>
+i love you so much, baby. happy new year!</p>
 
-      <div class="letter-signature">
-        with all my love,
-        <strong>jul ♡</strong>
+      <div class="signature">
+        love always,<br>
+        jul
       </div>
 
-      <div class="letter-bottom">
-        <span>WRITTEN WITH LOVE</span>
-        <span>♡</span>
-      </div>
     </div>
   </div>
 
-  <footer>made with love, just for you :3</footer>
+  <footer>
+    made this just for you :3
+  </footer>
+
 </div>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const holder = document.getElementById('bouquet');
 
@@ -388,6 +434,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 holder.appendChild(renderer.domElement);
 
 // LIGHTING
+
 scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
 const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
@@ -399,37 +446,63 @@ softLight.position.set(-4, 2, -3);
 scene.add(softLight);
 
 // MATERIALS
-const white = new THREE.MeshStandardMaterial({ color: '#fffdf5', roughness: 0.8 });
-const cream = new THREE.MeshStandardMaterial({ color: '#e7edf5', roughness: 0.85 });
-const yellow = new THREE.MeshStandardMaterial({ color: '#e5bd65', roughness: 0.8 });
-const green = new THREE.MeshStandardMaterial({ color: '#6686a8', roughness: 0.8 });
-const lightGreen = new THREE.MeshStandardMaterial({ color: '#91abc8', roughness: 0.8 });
+
+const white = new THREE.MeshStandardMaterial({
+  color: '#dceaff',
+  roughness: 0.8
+});
+
+const cream = new THREE.MeshStandardMaterial({
+  color: '#9fc2e8',
+  roughness: 0.85
+});
+
+const yellow = new THREE.MeshStandardMaterial({
+  color: '#faf3df',
+  roughness: 0.8
+});
+
+const green = new THREE.MeshStandardMaterial({
+  color: '#547ba5',
+  roughness: 0.8
+});
+
+const lightGreen = new THREE.MeshStandardMaterial({
+  color: '#8baacb',
+  roughness: 0.8
+});
 
 const wrapMaterial = new THREE.MeshStandardMaterial({
-  color: '#9bb8d8',
+  color: '#a9c5e3',
   roughness: 0.9,
   side: THREE.DoubleSide
 });
 
 const ribbonMaterial = new THREE.MeshStandardMaterial({
-  color: '#52769e',
+  color: '#456486',
   roughness: 0.7
 });
 
 // BOUQUET GROUP
+
 const bouquet = new THREE.Group();
 scene.add(bouquet);
+
 bouquet.position.x = -0.85;
 
 // FLOWER CREATOR
+
 function createFlower(x, y, z, size = 1, type = 'daisy') {
+
   const flower = new THREE.Group();
+
   flower.position.set(x, y, z);
   flower.scale.setScalar(size);
 
   const petalCount = type === 'tulip' ? 6 : 10;
 
   for (let i = 0; i < petalCount; i++) {
+
     const angle = (i / petalCount) * Math.PI * 2;
 
     const petal = new THREE.Mesh(
@@ -453,24 +526,36 @@ function createFlower(x, y, z, size = 1, type = 'daisy') {
 
     petal.rotation.y = angle;
     petal.rotation.x = type === 'tulip' ? -0.25 : 0;
+
     flower.add(petal);
+
   }
 
   const center = new THREE.Mesh(
-    new THREE.SphereGeometry(type === 'tulip' ? 0.12 : 0.105, 20, 20),
+    new THREE.SphereGeometry(
+      type === 'tulip' ? 0.12 : 0.105,
+      20,
+      20
+    ),
     type === 'tulip' ? white : yellow
   );
 
   center.position.y = 0.035;
   flower.add(center);
+
   bouquet.add(flower);
+
 }
 
 // STEM CREATOR
+
 function createStem(x, z, height, flowerY) {
+
   const start = new THREE.Vector3(x * 0.45, -1.65, z * 0.45);
   const end = new THREE.Vector3(x, flowerY - 0.12, z);
-  const direction = new THREE.Vector3().subVectors(end, start);
+
+  const direction = new THREE.Vector3()
+    .subVectors(end, start);
 
   const stem = new THREE.Mesh(
     new THREE.CylinderGeometry(0.025, 0.035, direction.length(), 8),
@@ -478,6 +563,7 @@ function createStem(x, z, height, flowerY) {
   );
 
   stem.position.copy(start).add(end).multiplyScalar(0.5);
+
   stem.quaternion.setFromUnitVectors(
     new THREE.Vector3(0, 1, 0),
     direction.clone().normalize()
@@ -486,23 +572,30 @@ function createStem(x, z, height, flowerY) {
   bouquet.add(stem);
 
   for (let i = 0; i < 2; i++) {
+
     const leaf = new THREE.Mesh(
       new THREE.SphereGeometry(1, 12, 12),
       i === 0 ? green : lightGreen
     );
 
     leaf.scale.set(0.09, 0.28, 0.045);
+
     leaf.position.set(
       x * 0.55 + (i === 0 ? 0.12 : -0.12),
       -0.95 + i * 0.35,
       z * 0.55
     );
+
     leaf.rotation.z = i === 0 ? -0.65 : 0.65;
+
     bouquet.add(leaf);
+
   }
+
 }
 
 // FLOWER ARRANGEMENT
+
 const flowers = [
   [-0.75, 1.15, 0.0, 0.85, 'daisy'],
   [ 0.00, 1.75, 0.0, 0.95, 'tulip'],
@@ -521,6 +614,7 @@ flowers.forEach(([x, y, z, size, type]) => {
 });
 
 // INVERTED WRAPPER
+
 const wrapper = new THREE.Mesh(
   new THREE.CylinderGeometry(0.95, 0.45, 1.45, 32, 1, false),
   wrapMaterial
@@ -530,6 +624,7 @@ wrapper.position.set(0, -1.45, 0);
 bouquet.add(wrapper);
 
 // RIBBON KNOT
+
 const knot = new THREE.Mesh(
   new THREE.SphereGeometry(0.14, 20, 20),
   ribbonMaterial
@@ -539,7 +634,9 @@ knot.position.set(0, -1.35, 0.88);
 bouquet.add(knot);
 
 // RIBBON LOOPS
+
 for (let i = 0; i < 2; i++) {
+
   const loop = new THREE.Mesh(
     new THREE.TorusGeometry(0.22, 0.055, 12, 24),
     ribbonMaterial
@@ -547,11 +644,15 @@ for (let i = 0; i < 2; i++) {
 
   loop.position.set(i === 0 ? -0.22 : 0.22, -1.35, 0.88);
   loop.rotation.z = i === 0 ? -0.35 : 0.35;
+
   bouquet.add(loop);
+
 }
 
 // RIBBON TAILS
+
 for (let i = 0; i < 2; i++) {
+
   const tail = new THREE.Mesh(
     new THREE.BoxGeometry(0.12, 0.45, 0.035),
     ribbonMaterial
@@ -559,14 +660,19 @@ for (let i = 0; i < 2; i++) {
 
   tail.position.set(i === 0 ? -0.12 : 0.12, -1.65, 0.9);
   tail.rotation.z = i === 0 ? -0.2 : 0.2;
+
   bouquet.add(tail);
+
 }
 
 // PHOTO FRAME
+
 const photoFrame = new THREE.Group();
+
 photoFrame.position.set(1.9, -1.125, 0.1);
 photoFrame.rotation.x = -0.10;
 photoFrame.rotation.y = -0.12;
+
 bouquet.add(photoFrame);
 
 const frameWhite = new THREE.MeshStandardMaterial({
@@ -585,6 +691,7 @@ const photoBackground = new THREE.MeshStandardMaterial({
 });
 
 // FRAME BACKING
+
 const frameBack = new THREE.Mesh(
   new THREE.BoxGeometry(1.55, 2.15, 0.14),
   frameShadow
@@ -593,7 +700,9 @@ const frameBack = new THREE.Mesh(
 photoFrame.add(frameBack);
 
 // FRAME BARS
+
 function addFrameBar(width, height, x, y, z) {
+
   const bar = new THREE.Mesh(
     new THREE.BoxGeometry(width, height, 0.16),
     frameWhite
@@ -601,6 +710,7 @@ function addFrameBar(width, height, x, y, z) {
 
   bar.position.set(x, y, z);
   photoFrame.add(bar);
+
 }
 
 addFrameBar(0.16, 2.15, -0.695, 0, 0.09);
@@ -610,23 +720,29 @@ addFrameBar(1.55, 0.16, 0, -0.995, 0.09);
 addFrameBar(1.55, 0.14, 0, 0, 0.10);
 
 // ACTUAL PHOTOS
+
 function createPhoto(y, imagePath) {
+
   const texture = new THREE.TextureLoader().load(imagePath);
   texture.colorSpace = THREE.SRGBColorSpace;
 
   const photo = new THREE.Mesh(
     new THREE.PlaneGeometry(1.22, 0.78),
-    new THREE.MeshBasicMaterial({ map: texture })
+    new THREE.MeshBasicMaterial({
+      map: texture
+    })
   );
 
   photo.position.set(0, y, 0.105);
   photoFrame.add(photo);
+
 }
 
 createPhoto(0.49, 'images/photo1.jpeg');
 createPhoto(-0.49, 'images/photo2.jpeg');
 
 // PHOTO FRAME KICKSTAND
+
 const standMaterial = new THREE.MeshStandardMaterial({
   color: '#f5f3e9',
   roughness: 0.65
@@ -642,16 +758,22 @@ hinge.position.set(0, 0.72, -0.13);
 photoFrame.add(hinge);
 
 // REAR LEG
+
 const standStart = new THREE.Vector3(0, 0.68, -0.18);
 const standEnd = new THREE.Vector3(0, -0.98, -0.72);
-const standDirection = new THREE.Vector3().subVectors(standEnd, standStart);
+
+const standDirection = new THREE.Vector3()
+  .subVectors(standEnd, standStart);
 
 const rearStand = new THREE.Mesh(
   new THREE.BoxGeometry(0.13, standDirection.length(), 0.12),
   standMaterial
 );
 
-rearStand.position.copy(standStart).add(standEnd).multiplyScalar(0.5);
+rearStand.position.copy(standStart)
+  .add(standEnd)
+  .multiplyScalar(0.5);
+
 rearStand.quaternion.setFromUnitVectors(
   new THREE.Vector3(0, 1, 0),
   standDirection.clone().normalize()
@@ -660,6 +782,7 @@ rearStand.quaternion.setFromUnitVectors(
 photoFrame.add(rearStand);
 
 // STAND FOOT
+
 const standFoot = new THREE.Mesh(
   new THREE.BoxGeometry(0.48, 0.10, 0.20),
   frameWhite
@@ -669,7 +792,9 @@ standFoot.position.set(0, -1.04, -0.72);
 photoFrame.add(standFoot);
 
 // SIDE SUPPORTS
+
 for (let i = 0; i < 2; i++) {
+
   const support = new THREE.Mesh(
     new THREE.BoxGeometry(0.10, 0.18, 0.10),
     frameWhite
@@ -682,13 +807,15 @@ for (let i = 0; i < 2; i++) {
   );
 
   photoFrame.add(support);
+
 }
 
 // CREAM FLOOR / SHADOW
+
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(2.3, 48),
   new THREE.MeshStandardMaterial({
-    color: '#edf2f7',
+    color: '#e7edf5',
     roughness: 1
   })
 );
@@ -698,41 +825,61 @@ floor.position.set(1.02, -2.2, 0);
 bouquet.add(floor);
 
 // ORBIT CONTROLS
-const controls = new OrbitControls(camera, renderer.domElement);
+
+const controls = new OrbitControls(
+  camera,
+  renderer.domElement
+);
 
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
+
 controls.enableRotate = true;
 controls.enableZoom = true;
 controls.enablePan = false;
+
 controls.autoRotate = true;
 controls.autoRotateSpeed = 1.2;
+
 controls.minDistance = 4.5;
 controls.maxDistance = 10;
+
 controls.maxPolarAngle = Math.PI * 0.85;
 controls.minPolarAngle = Math.PI * 0.15;
+
 controls.target.set(0, 0, 0);
 controls.update();
 
 // RESIZE
+
 function resize() {
+
   const width = holder.clientWidth;
   const height = holder.clientHeight;
+
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+
   renderer.setSize(width, height);
+
 }
 
 window.addEventListener('resize', resize);
 
 // ANIMATION
+
 function animate() {
+
   requestAnimationFrame(animate);
+
   controls.update();
+
   renderer.render(scene, camera);
+
 }
 
 animate();
+
 </script>
 
 <script>
@@ -762,6 +909,7 @@ function openLetter() {
         block: 'start'
       });
     }, 350);
+
   }, 1300);
 }
 </script>
