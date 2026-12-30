@@ -4,171 +4,116 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>for my summer</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
-
 :root {
   --sage: #8c9b7b;
   --dark: #53634d;
   --light: #e6eadc;
   --cream: #faf8ed;
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 body {
   min-height: 100vh;
   background: var(--light);
   font-family: 'Caveat', cursive;
   color: var(--dark);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  overflow-x: hidden;
+  padding: 25px 16px;
 }
-
 .container {
   width: 100%;
-  max-width: 430px;
-  min-height: 570px;
+  max-width: 480px;
+  margin: auto;
   background: var(--cream);
   border: 2px solid #a9b39a;
   border-radius: 22px;
+  padding: 25px 20px;
   box-shadow: 0 10px 30px #69785b22;
-  overflow: hidden;
+  animation: appear 1s ease;
 }
-
-.topbar {
-  background: #e5e9da;
-  padding: 13px 18px;
-  border-bottom: 1px solid #c4cbb7;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 23px;
-}
-
-.content {
-  padding: 35px 24px;
-  min-height: 510px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.intro {
   text-align: center;
+  margin-bottom: 25px;
 }
-
-.page {
-  display: none;
-  width: 100%;
-  animation: appear .6s ease;
-}
-
-.page.active {
-  display: block;
-}
-
-h1 {
-  color: var(--dark);
-  font-size: 48px;
-  margin-bottom: 15px;
-  font-weight: 700;
-}
-
-p {
-  font-size: 25px;
-  line-height: 1.6;
-}
-
-button {
-  border: none;
-  background: var(--sage);
-  color: white;
-  border-radius: 30px;
-  padding: 12px 27px;
-  font-family: 'Caveat', cursive;
-  font-size: 23px;
-  font-weight: 600;
-  margin-top: 25px;
-  cursor: pointer;
-  transition: .25s;
-}
-
-button:hover {
-  background: var(--dark);
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: scale(.95);
-}
-
-.photo {
-  width: 100%;
-  max-width: 280px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 15px;
-  border: 2px solid #c4cbb7;
-  margin: 15px auto 20px;
-  display: block;
-}
-
 .subtitle {
-  font-size: 21px;
+  font-size: 22px;
   letter-spacing: 2px;
   color: #98a38a;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
-
-/* LETTER */
-
+h1 {
+  font-size: 45px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.intro p {
+  font-size: 24px;
+}
+.photo {
+  width: 100%;
+  max-width: 330px;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid #c4cbb7;
+  display: block;
+  margin: 20px auto;
+}
 .letter {
   background: #fffdf5;
   border: 1px dashed #aab69a;
   border-radius: 12px;
-  padding: 23px 20px;
-  text-align: left;
+  padding: 25px 20px;
+  margin-top: 25px;
   box-shadow: 0 5px 15px #8b9a7520;
 }
-
 .letter h2 {
   text-align: center;
-  font-size: 32px;
+  font-size: 34px;
   margin-bottom: 20px;
-  color: var(--dark);
 }
-
 .letter p {
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.65;
   white-space: pre-line;
 }
-
 .signature {
   text-align: right;
-  margin-top: 20px;
-  font-size: 27px;
+  margin-top: 22px;
+  font-size: 29px;
   font-style: italic;
 }
-
-footer {
-  color: #9aa68d;
-  font-size: 18px;
-  padding: 20px 15px;
-  text-align: center;
+button {
+  display: block;
+  margin: 25px auto 10px;
+  border: none;
+  background: var(--sage);
+  color: white;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  cursor: pointer;
+  transition: .25s;
 }
-
+button:hover {
+  background: var(--dark);
+}
+footer {
+  text-align: center;
+  color: #9aa68d;
+  font-size: 19px;
+  margin-top: 25px;
+}
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(15px);
   }
   to {
     opacity: 1;
@@ -177,128 +122,40 @@ footer {
 }
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
-  <div class="content">
-
-    <!-- PAGE 1 -->
-
-    <div class="page active" id="page1">
-
-      <!-- Replace with your photo -->
-      <img class="photo" src="photo1.jpg" alt="A little something">
-
-      <p>i got u a little something baby</p>
-
-      <button onclick="nextPage(2)">
-        okay baby
-      </button>
-
-    </div>
-
-    <!-- PAGE 2 -->
-
-    <div class="page" id="page2">
-
-      <!-- Replace with your photo -->
-      <img class="photo" src="photo2.jpg" alt="A little surprise">
-
-      <p>i made it just for u!</p>
-
-      <button onclick="nextPage(3)">
-        erkayyychh!!
-      </button>
-
-    </div>
-
-    <!-- PAGE 3 -->
-
-    <div class="page" id="page3">
-
-      <!-- Replace with your photo -->
-      <img class="photo" src="photo3.jpg" alt="Happy New Year">
-
-      <h1>HAPPY NEW YEAR!</h1>
-
-      <p>another year with my favorite girl</p>
-
-      <button onclick="nextPage(4)">
-        read ur message baby
-      </button>
-
-    </div>
-
-    <!-- PAGE 4 -->
-
-    <div class="page" id="page4">
-
-      <p class="subtitle">A LITTLE GIFT FOR YOU</p>
-
-      <!-- Replace with your bouquet photo -->
-      <img class="photo" src="bouquet.jpg" alt="A bouquet of flowers">
-
-      <div class="letter">
-
-        <h2>to my baby,</h2>
-
-        <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
-
-i don’t know what 2027 has in store for us, but i hope this year is gentle with you. i hope you get to discover more of yourself, find your way back to the things you’ve always wanted to try, and feel a little more at ease with where you are. i know you don’t ask for much, but you deserve good things even on days when it’s difficult to believe that you do. there’s so much more to you, and i hope this year gives you more room to see that for yourself.
-
-and while you’re figuring out all the things in your life, i hope you know that i’ll always be proud of you, baby. you mean so much to me, and mahal na mahal kita.
-
-hopefully we’ll have a lot more memories to make and a lot less distance between us!
-
-i love you so much, summer. happy new year!</p>
-
-        <div class="signature">
-          love, jul
-        </div>
-
-      </div>
-
-      <button onclick="celebrate()">
-        sending u lots of love
-      </button>
-
-      <footer>
-        made with love, just for you.
-      </footer>
-
-    </div>
-
+  <div class="intro">
+    <p class="subtitle">A LITTLE GIFT FOR YOU</p>
+    <h1>happy new year, summer</h1>
+    <p>another year with my favorite girl</p>
   </div>
+  <!-- Replace with your bouquet photo -->
+  <img class="photo" src="bouquet.jpg" alt="A bouquet of flowers">
+  <!-- Optional personal photo -->
+  <img class="photo" src="photo1.jpg" alt="A special memory">
+  <div class="letter">
+    <h2>to my baby,</h2>
+    <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
+i don’t know what 2027 has in store for us, but i hope this year is gentle with you. i hope you get to discover more of yourself, find your way back to the things you’ve always wanted to try, and feel a little more at ease with where you are. i know you don’t ask for much, but you deserve good things even on days when it’s difficult to believe that you do. there’s so much more to you, and i hope this year gives you more room to see that for yourself.
+and while you’re figuring out all the things in your life, i hope you know that i’ll always be proud of you, baby. you mean so much to me, and mahal na mahal kita.
+hopefully we’ll have a lot more memories to make and a lot less distance between us!
+i love you so much, summer. happy new year!</p>
+    <div class="signature">
+      love, jul
+    </div>
+  </div>
+  <button onclick="celebrate()">
+    sending u lots of love
+  </button>
+  <footer>
+    made with love, just for you.
+  </footer>
 </div>
-
 <script>
-
-function nextPage(number) {
-
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  document.getElementById('page' + number)
-    .classList.add('active');
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-
-}
-
 function celebrate() {
-
-  const symbols = ['*', '+', '·', '♡'];
-
+  const symbols = ['*', '+', '·'];
   for (let i = 0; i < 35; i++) {
-
     const item = document.createElement('div');
-
     item.style.position = 'fixed';
     item.style.bottom = '-30px';
     item.style.pointerEvents = 'none';
@@ -307,7 +164,6 @@ function celebrate() {
     item.style.left = Math.random() * 100 + 'vw';
     item.style.fontSize = (15 + Math.random() * 20) + 'px';
     item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
     item.animate([
       { transform: 'translateY(0)', opacity: 1 },
       { transform: 'translateY(-100vh)', opacity: 0 }
@@ -315,16 +171,10 @@ function celebrate() {
       duration: 4000 + Math.random() * 2000,
       easing: 'linear'
     });
-
     document.body.appendChild(item);
-
     setTimeout(() => item.remove(), 6500);
-
   }
-
 }
-
 </script>
-
 </body>
 </html>
