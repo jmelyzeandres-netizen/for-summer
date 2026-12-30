@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,27 +41,18 @@ body {
 
 .intro {
   text-align: center;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #98a38a;
-  font-size: 22px;
-  letter-spacing: 2px;
+  margin-bottom: 18px;
 }
 
 h1 {
   font-size: 45px;
+  font-weight: 600;
   margin: 8px 0;
-}
-
-.intro p {
-  font-size: 24px;
 }
 
 #bouquet {
   width: 100%;
-  height: 390px;
+  height: 430px;
   position: relative;
   overflow: hidden;
   border-radius: 18px;
@@ -78,7 +70,7 @@ h1 {
   text-align: center;
   font-size: 19px;
   color: #89977a;
-  margin: 10px 0 25px;
+  margin: 12px 0 25px;
 }
 
 .letter {
@@ -117,11 +109,15 @@ footer {
 
 @media (max-width: 380px) {
   #bouquet {
-    height: 330px;
+    height: 370px;
   }
 
   .letter p {
     font-size: 20px;
+  }
+
+  h1 {
+    font-size: 39px;
   }
 }
 </style>
@@ -141,9 +137,7 @@ footer {
 <div class="container">
 
   <div class="intro">
-    <div class="subtitle">A LITTLE GIFT FOR YOU</div>
-    <h1>happy new year, summer</h1>
-    <p>another year with my favorite girl</p>
+    <h1>happy new year, summer!</h1>
   </div>
 
   <div id="bouquet"></div>
@@ -173,7 +167,7 @@ i love you so much, summer. happy new year!</p>
   </div>
 
   <footer>
-    made with love, just for you.
+    made with love, just for you :3
   </footer>
 
 </div>
@@ -188,13 +182,12 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#f4f3e9');
 
 const camera = new THREE.PerspectiveCamera(
-  38,
+  36,
   holder.clientWidth / holder.clientHeight,
   0.1,
   100
 );
-
-camera.position.set(0, 1.1, 7.5);
+camera.position.set(0, 0.85, 7.8);
 
 const renderer = new THREE.WebGLRenderer({
   antialias: true,
@@ -206,310 +199,552 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
 holder.appendChild(renderer.domElement);
 
 // LIGHTING
 
-scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+scene.add(new THREE.HemisphereLight(0xfff9ed, 0x78866a, 2));
 
-const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
-sunlight.position.set(4, 6, 5);
+const sunlight = new THREE.DirectionalLight(0xfff4df, 3);
+sunlight.position.set(4, 7, 6);
+sunlight.castShadow = true;
 scene.add(sunlight);
 
-const softLight = new THREE.DirectionalLight(0xe2ead9, 1.2);
-softLight.position.set(-4, 2, -3);
-scene.add(softLight);
+const fillLight = new THREE.DirectionalLight(0xe4eddf, 2);
+fillLight.position.set(-5, 3, -4);
+scene.add(fillLight);
+
+const frontLight = new THREE.PointLight(0xffffff, 0.7);
+frontLight.position.set(0, 2, 5);
+scene.add(frontLight);
 
 // MATERIALS
 
-const white = new THREE.MeshStandardMaterial({
-  color: '#fffdf5',
-  roughness: 0.8
-});
+function material(color, roughness = 0.75, extra = {}) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness,
+    ...extra
+  });
+}
 
-const cream = new THREE.MeshStandardMaterial({
-  color: '#f0e6cf',
-  roughness: 0.85
-});
-
-const yellow = new THREE.MeshStandardMaterial({
-  color: '#e5bd65',
-  roughness: 0.8
-});
-
-const green = new THREE.MeshStandardMaterial({
-  color: '#718866',
-  roughness: 0.8
-});
-
-const lightGreen = new THREE.MeshStandardMaterial({
-  color: '#9aaa83',
-  roughness: 0.8
-});
-
-const wrapMaterial = new THREE.MeshStandardMaterial({
-  color: '#aab69a',
-  roughness: 0.9,
+const petalsWhite = material('#fffdf6', 0.52, {
   side: THREE.DoubleSide
 });
 
-const ribbonMaterial = new THREE.MeshStandardMaterial({
-  color: '#617454',
-  roughness: 0.7
+const petalsCream = material('#f5e8d1', 0.48, {
+  side: THREE.DoubleSide
 });
 
-// BOUQUET GROUP
+const petalsSoft = material('#f8f0e3', 0.58, {
+  side: THREE.DoubleSide
+});
+
+const yellow = material('#d9a849', 0.75);
+const yellowLight = material('#edc66e', 0.65);
+const pollen = material('#bd8439', 0.8);
+
+const stemGreen = material('#526e4d', 0.85);
+const leafGreen = material('#718c62', 0.65, {
+  side: THREE.DoubleSide
+});
+const leafLight = material('#9cac83', 0.65, {
+  side: THREE.DoubleSide
+});
+const leafDark = material('#405c42', 0.7, {
+  side: THREE.DoubleSide
+});
+
+const paperSage = material('#a9b99a', 0.82, {
+  side: THREE.DoubleSide
+});
+const paperLight = material('#dce0cd', 0.85, {
+  side: THREE.DoubleSide
+});
+const paperCream = material('#f4edda', 0.85, {
+  side: THREE.DoubleSide
+});
+
+const ribbon = new THREE.MeshStandardMaterial({
+  color: '#667c58',
+  roughness: 0.32,
+  metalness: 0.04,
+  side: THREE.DoubleSide
+});
+
+const ribbonHighlight = material('#879879', 0.4, {
+  side: THREE.DoubleSide
+});
 
 const bouquet = new THREE.Group();
 scene.add(bouquet);
 
-// FLOWER CREATOR
+// CUSTOM PETAL GEOMETRY
 
-function createFlower(x, y, z, size = 1, type = 'daisy') {
+function makePetalGeometry(length, width, cup = 0.08, tip = 0.04) {
+  const positions = [];
+  const indices = [];
+  const segments = 18;
+  const across = 12;
 
+  for (let j = 0; j <= segments; j++) {
+    const v = j / segments;
+
+    for (let i = 0; i <= across; i++) {
+      const u = (i / across) * 2 - 1;
+
+      const shape = Math.pow(Math.sin(Math.PI * v), 0.72);
+      const x = u * width * shape;
+
+      const z = v * length;
+
+      const y =
+        cup * u * u * shape +
+        tip * v * v +
+        0.035 * Math.sin(Math.PI * v);
+
+      positions.push(x, y, z);
+    }
+  }
+
+  for (let j = 0; j < segments; j++) {
+    for (let i = 0; i < across; i++) {
+      const a = j * (across + 1) + i;
+      const b = a + across + 1;
+
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  return geometry;
+}
+
+// DAISY FLOWER
+
+function createDaisy(x, y, z, size = 1) {
   const flower = new THREE.Group();
-
   flower.position.set(x, y, z);
   flower.scale.setScalar(size);
 
-  const petalCount = type === 'tulip' ? 6 : 10;
+  // Outer layer of petals
+  const outerPetal = makePetalGeometry(0.48, 0.105, 0.035, 0.025);
 
-  for (let i = 0; i < petalCount; i++) {
-
-    const angle = (i / petalCount) * Math.PI * 2;
-
+  for (let i = 0; i < 18; i++) {
     const petal = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 16, 12),
-      type === 'tulip' ? cream : white
+      outerPetal,
+      i % 4 === 0 ? petalsSoft : petalsWhite
     );
 
-    const radius = type === 'tulip' ? 0.16 : 0.23;
+    const angle = (i / 18) * Math.PI * 2;
+    petal.rotation.y = angle;
+    petal.rotation.x = Math.PI / 2;
+    petal.position.y = -0.015;
+    flower.add(petal);
+  }
 
-    petal.scale.set(
-      type === 'tulip' ? 0.14 : 0.105,
-      type === 'tulip' ? 0.25 : 0.085,
-      type === 'tulip' ? 0.20 : 0.25
-    );
+  // Inner layer, slightly offset
+  const innerPetal = makePetalGeometry(0.36, 0.082, 0.045, 0.025);
 
-    petal.position.set(
-      Math.sin(angle) * radius,
-      type === 'tulip' ? 0.03 : 0,
-      Math.cos(angle) * radius
-    );
+  for (let i = 0; i < 14; i++) {
+    const petal = new THREE.Mesh(innerPetal, petalsCream);
+    const angle = (i / 14) * Math.PI * 2 + 0.12;
 
     petal.rotation.y = angle;
-    petal.rotation.x = type === 'tulip' ? -0.25 : 0;
+    petal.rotation.x = Math.PI / 2;
+    petal.position.y = 0.025;
 
     flower.add(petal);
   }
 
+  // Raised golden center
   const center = new THREE.Mesh(
-    new THREE.SphereGeometry(
-      type === 'tulip' ? 0.12 : 0.105,
-      20,
-      20
-    ),
-    type === 'tulip' ? white : yellow
+    new THREE.SphereGeometry(0.17, 28, 20),
+    yellow
   );
-
-  center.position.y = 0.035;
+  center.position.y = 0.055;
+  center.scale.set(1, 0.48, 1);
   flower.add(center);
+
+  // Tiny pollen details
+  for (let i = 0; i < 55; i++) {
+    const angle = i * 2.399;
+    const radius = 0.025 + 0.125 * Math.sqrt(i / 55);
+
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.012, 7, 7),
+      i % 3 === 0 ? pollen : yellowLight
+    );
+
+    dot.position.set(
+      Math.cos(angle) * radius,
+      0.13 + Math.random() * 0.018,
+      Math.sin(angle) * radius
+    );
+
+    flower.add(dot);
+  }
 
   bouquet.add(flower);
 }
 
-// STEM CREATOR
+// TULIP FLOWER
 
-function createStem(x, z, height, flowerY) {
+function createTulip(x, y, z, size = 1) {
+  const flower = new THREE.Group();
+  flower.position.set(x, y, z);
+  flower.scale.setScalar(size);
 
-  const start = new THREE.Vector3(x * 0.45, -1.65, z * 0.45);
-  const end = new THREE.Vector3(x, flowerY - 0.12, z);
+  // Overlapping outer petals
+  const outer = makePetalGeometry(0.63, 0.22, 0.19, 0.12);
 
-  const direction = new THREE.Vector3()
-    .subVectors(end, start);
-
-  const stem = new THREE.Mesh(
-    new THREE.CylinderGeometry(
-      0.025, 0.035, direction.length(), 8
-    ),
-    green
-  );
-
-  stem.position.copy(start).add(end).multiplyScalar(0.5);
-  stem.quaternion.setFromUnitVectors(
-    new THREE.Vector3(0, 1, 0),
-    direction.clone().normalize()
-  );
-
-  bouquet.add(stem);
-
-  // LEAVES
-
-  for (let i = 0; i < 2; i++) {
-
-    const leaf = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 12, 12),
-      i === 0 ? green : lightGreen
+  for (let i = 0; i < 6; i++) {
+    const petal = new THREE.Mesh(
+      outer,
+      i % 2 === 0 ? petalsCream : petalsSoft
     );
 
-    leaf.scale.set(0.09, 0.28, 0.045);
+    const angle = (i / 6) * Math.PI * 2;
+    petal.rotation.y = angle;
+    petal.rotation.x = Math.PI / 2;
 
-    leaf.position.set(
-      x * 0.55 + (i === 0 ? 0.12 : -0.12),
-      -0.95 + i * 0.35,
-      z * 0.55
-    );
-
-    leaf.rotation.z = i === 0 ? -0.65 : 0.65;
-
-    bouquet.add(leaf);
+    petal.position.y = 0.015;
+    flower.add(petal);
   }
+
+  // Inner petals make the tulip cup fuller
+  const inner = makePetalGeometry(0.49, 0.19, 0.17, 0.16);
+
+  for (let i = 0; i < 5; i++) {
+    const petal = new THREE.Mesh(inner, petalsWhite);
+    const angle = (i / 5) * Math.PI * 2 + 0.35;
+
+    petal.rotation.y = angle;
+    petal.rotation.x = Math.PI / 2;
+    petal.position.y = 0.08;
+
+    flower.add(petal);
+  }
+
+  // Soft interior
+  const inside = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 20, 16),
+    petalsCream
+  );
+  inside.position.y = 0.12;
+  inside.scale.set(1, 0.65, 1);
+  flower.add(inside);
+
+  bouquet.add(flower);
 }
 
-// ARRANGE THE FLOWERS
+// CURVED STEMS
+
+function makeTube(points, radius, mat, parent = bouquet) {
+  const curve = new THREE.CatmullRomCurve3(points);
+  const geometry = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+  const mesh = new THREE.Mesh(geometry, mat);
+  mesh.castShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function createStem(x, z, flowerY, bend = 0) {
+  const start = new THREE.Vector3(x * 0.38, -1.85, z * 0.35);
+  const end = new THREE.Vector3(x, flowerY - 0.16, z);
+
+  const middle = new THREE.Vector3(
+    x * 0.72 + bend,
+    (flowerY - 1.85) * 0.5,
+    z * 0.7
+  );
+
+  makeTube([start, middle, end], 0.027, stemGreen);
+}
+
+// CURVED LEAVES
+
+function createLeaf(x, y, z, angle, length, mat = leafGreen) {
+  const leaf = new THREE.Group();
+  leaf.position.set(x, y, z);
+  leaf.rotation.y = angle;
+
+  const positions = [];
+  const indices = [];
+  const segments = 20;
+  const across = 8;
+
+  for (let j = 0; j <= segments; j++) {
+    const t = j / segments;
+    const width = Math.sin(Math.PI * t) * 0.13;
+
+    for (let i = 0; i <= across; i++) {
+      const u = (i / across) * 2 - 1;
+
+      const px = u * width;
+      const py = Math.sin(t * Math.PI * 0.55) * length * 0.42;
+      const pz = t * length;
+
+      const ridge = (1 - Math.abs(u)) * 0.035;
+
+      positions.push(px, py + ridge, pz);
+    }
+  }
+
+  for (let j = 0; j < segments; j++) {
+    for (let i = 0; i < across; i++) {
+      const a = j * (across + 1) + i;
+      const b = a + across + 1;
+
+      indices.push(a, a + 1, b);
+      indices.push(a + 1, b + 1, b);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const mesh = new THREE.Mesh(geometry, mat);
+  leaf.add(mesh);
+
+  // Center vein
+  const veinPoints = [
+    new THREE.Vector3(0, 0.012, 0),
+    new THREE.Vector3(0, length * 0.2, length * 0.45),
+    new THREE.Vector3(0, length * 0.38, length)
+  ];
+
+  makeTube(veinPoints, 0.008, leafDark, leaf);
+
+  bouquet.add(leaf);
+}
+
+// FLOWER ARRANGEMENT
 
 const flowers = [
-  [-0.75, 1.15, 0.0, 0.85, 'daisy'],
-  [ 0.00, 1.75, 0.0, 0.95, 'tulip'],
-  [ 0.72, 1.2, 0.0, 0.85, 'daisy'],
-  [-0.35, 0.85, 0.45, 0.85, 'tulip'],
-  [ 0.42, 0.95, 0.40, 0.9, 'daisy'],
-  [-0.95, 0.65, -0.15, 0.75, 'daisy'],
-  [ 0.95, 0.7, -0.1, 0.75, 'tulip'],
-  [ 0.0, 1.15, -0.35, 0.75, 'daisy'],
-  [-0.55, 1.55, -0.3, 0.7, 'tulip']
+  { x: -0.85, y: 1.30, z: 0.05, size: 0.83, type: 'daisy' },
+  { x: -0.05, y: 1.85, z: -0.12, size: 0.92, type: 'tulip' },
+  { x: 0.78, y: 1.35, z: 0.02, size: 0.85, type: 'daisy' },
+  { x: -0.42, y: 0.98, z: 0.42, size: 0.82, type: 'tulip' },
+  { x: 0.43, y: 1.03, z: 0.42, size: 0.85, type: 'daisy' },
+  { x: -1.05, y: 0.78, z: -0.15, size: 0.70, type: 'daisy' },
+  { x: 1.02, y: 0.82, z: -0.12, size: 0.75, type: 'tulip' },
+  { x: 0.02, y: 1.28, z: -0.42, size: 0.73, type: 'daisy' },
+  { x: -0.58, y: 1.62, z: -0.35, size: 0.72, type: 'tulip' }
 ];
 
-flowers.forEach(([x, y, z, size, type]) => {
+flowers.forEach((f, i) => {
+  createStem(f.x, f.z, f.y, Math.sin(i) * 0.12);
 
-  createStem(x, z, y, y);
-  createFlower(x, y, z, size, type);
-
+  if (f.type === 'tulip') {
+    createTulip(f.x, f.y, f.z, f.size);
+  } else {
+    createDaisy(f.x, f.y, f.z, f.size);
+  }
 });
+
+// FOLIAGE AROUND THE BOUQUET
+
+createLeaf(-0.65, -0.75, 0.25, -0.75, 1.15, leafGreen);
+createLeaf(0.55, -0.65, 0.2, 0.9, 1.2, leafLight);
+createLeaf(-0.95, -0.35, -0.1, -1.0, 1.0, leafLight);
+createLeaf(0.9, -0.35, -0.15, 1.1, 1.0, leafGreen);
+createLeaf(-0.2, -0.55, -0.4, -0.3, 0.95, leafDark);
+createLeaf(0.2, -0.5, -0.35, 0.4, 1.0, leafLight);
 
 // WRAPPING PAPER
 
+// Main tapered paper body
 const wrapper = new THREE.Mesh(
-  new THREE.CylinderGeometry(
-    0.45, 0.95, 1.45, 32, 1, false
-  ),
-  wrapMaterial
+  new THREE.CylinderGeometry(0.48, 0.98, 1.55, 64, 1, true),
+  paperSage
 );
-
-wrapper.position.set(0, -1.45, 0);
+wrapper.position.set(0, -1.42, 0);
+wrapper.castShadow = true;
 bouquet.add(wrapper);
 
-// PAPER FOLDS
+// Inner cream layer
+const innerWrapper = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.49, 0.91, 1.48, 64, 1, true),
+  paperCream
+);
+innerWrapper.position.set(0, -1.42, 0.015);
+bouquet.add(innerWrapper);
 
-for (let i = 0; i < 5; i++) {
+// Front-facing folded paper panels
+function makePaperPanel(angle, radius, width, height, mat) {
+  const shape = new THREE.Shape();
 
-  const fold = new THREE.Mesh(
-    new THREE.ConeGeometry(0.5, 1.5, 4, 1, true),
-    cream
+  shape.moveTo(-width * 0.5, -height * 0.5);
+  shape.quadraticCurveTo(-width * 0.55, height * 0.15, -width * 0.35, height * 0.5);
+  shape.quadraticCurveTo(0, height * 0.62, width * 0.35, height * 0.5);
+  shape.quadraticCurveTo(width * 0.55, height * 0.15, width * 0.5, -height * 0.5);
+  shape.lineTo(-width * 0.5, -height * 0.5);
+
+  const geometry = new THREE.ShapeGeometry(shape, 16);
+  const panel = new THREE.Mesh(geometry, mat);
+
+  panel.position.set(
+    Math.sin(angle) * radius,
+    -1.35,
+    Math.cos(angle) * radius
   );
 
-  fold.position.set(
-    Math.sin(i * Math.PI * 2 / 5) * 0.18,
-    -1.4,
-    Math.cos(i * Math.PI * 2 / 5) * 0.18
-  );
-
-  fold.rotation.y = i * Math.PI * 2 / 5;
-  bouquet.add(fold);
+  panel.rotation.y = angle;
+  panel.castShadow = true;
+  bouquet.add(panel);
 }
 
-// RIBBON KNOT
+makePaperPanel(0, 0.83, 1.65, 1.9, paperLight);
+makePaperPanel(-0.7, 0.77, 1.5, 1.75, paperSage);
+makePaperPanel(0.7, 0.77, 1.5, 1.75, paperCream);
+makePaperPanel(Math.PI, 0.78, 1.55, 1.8, paperSage);
 
-const knot = new THREE.Mesh(
-  new THREE.SphereGeometry(0.14, 20, 20),
-  ribbonMaterial
+// Decorative paper fold lines
+for (let i = 0; i < 9; i++) {
+  const angle = (i / 9) * Math.PI * 2;
+
+  const points = [
+    new THREE.Vector3(
+      Math.sin(angle) * 0.46,
+      -0.72,
+      Math.cos(angle) * 0.46
+    ),
+    new THREE.Vector3(
+      Math.sin(angle) * 0.68,
+      -1.25,
+      Math.cos(angle) * 0.68
+    ),
+    new THREE.Vector3(
+      Math.sin(angle) * 0.91,
+      -2.08,
+      Math.cos(angle) * 0.91
+    )
+  ];
+
+  makeTube(points, 0.009, paperLight);
+}
+
+// SATIN RIBBON
+
+// Ribbon band around wrapper
+const ribbonBand = new THREE.Mesh(
+  new THREE.TorusGeometry(0.69, 0.045, 12, 64),
+  ribbon
 );
 
-knot.position.set(0, -1.35, 0.88);
-bouquet.add(knot);
+ribbonBand.rotation.x = Math.PI / 2;
+ribbonBand.position.set(0, -1.36, 0);
+bouquet.add(ribbonBand);
 
-// RIBBON LOOPS
+// Bow loops using curved tubes
+function createBowLoop(side) {
+  const points = [
+    new THREE.Vector3(0, -1.35, 0.82),
+    new THREE.Vector3(side * 0.25, -1.16, 0.98),
+    new THREE.Vector3(side * 0.52, -1.25, 0.91),
+    new THREE.Vector3(side * 0.45, -1.48, 0.96),
+    new THREE.Vector3(side * 0.18, -1.45, 0.88),
+    new THREE.Vector3(0, -1.35, 0.82)
+  ];
 
-for (let i = 0; i < 2; i++) {
+  const curve = new THREE.CatmullRomCurve3(points, true);
 
-  const loop = new THREE.Mesh(
-    new THREE.TorusGeometry(0.22, 0.055, 12, 24),
-    ribbonMaterial
+  const mesh = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 48, 0.055, 12, true),
+    ribbon
   );
 
-  loop.position.set(i === 0 ? -0.22 : 0.22, -1.35, 0.88);
-  loop.rotation.z = i === 0 ? -0.35 : 0.35;
-
-  bouquet.add(loop);
+  bouquet.add(mesh);
 }
 
-// RIBBON TAILS
+createBowLoop(-1);
+createBowLoop(1);
 
-for (let i = 0; i < 2; i++) {
+// Ribbon knot
+const knot = new THREE.Mesh(
+  new THREE.SphereGeometry(0.13, 24, 20),
+  ribbonHighlight
+);
+knot.position.set(0, -1.35, 0.94);
+knot.scale.set(1.15, 0.8, 0.65);
+bouquet.add(knot);
+
+// Ribbon tails
+function createRibbonTail(side) {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(side * 0.07, -1.38, 0.92),
+    new THREE.Vector3(side * 0.16, -1.58, 1.02),
+    new THREE.Vector3(side * 0.28, -1.83, 0.99),
+    new THREE.Vector3(side * 0.32, -2.02, 0.92)
+  ]);
 
   const tail = new THREE.Mesh(
-    new THREE.BoxGeometry(0.12, 0.45, 0.035),
-    ribbonMaterial
+    new THREE.TubeGeometry(curve, 24, 0.065, 10, false),
+    ribbon
   );
-
-  tail.position.set(
-    i === 0 ? -0.12 : 0.12,
-    -1.65,
-    0.9
-  );
-
-  tail.rotation.z = i === 0 ? -0.2 : 0.2;
 
   bouquet.add(tail);
 }
 
-// FLOOR
+createRibbonTail(-1);
+createRibbonTail(1);
 
-const floor = new THREE.Mesh(
-  new THREE.CircleGeometry(2.3, 48),
-  new THREE.MeshStandardMaterial({
-    color: '#eeeddf',
-    roughness: 1
+// SOFT GROUND SHADOW
+
+const shadow = new THREE.Mesh(
+  new THREE.CircleGeometry(1.5, 48),
+  new THREE.MeshBasicMaterial({
+    color: '#d8d9ca',
+    transparent: true,
+    opacity: 0.35
   })
 );
 
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = -2.2;
-bouquet.add(floor);
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.set(0, -2.2, 0);
+bouquet.add(shadow);
 
-// INTERACTIVE CONTROLS
+// INTERACTIVE ROTATION
 
-const controls = new OrbitControls(
-  camera,
-  renderer.domElement
-);
+const controls = new OrbitControls(camera, renderer.domElement);
 
 controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-
+controls.dampingFactor = 0.055;
 controls.enableRotate = true;
 controls.enableZoom = true;
 controls.enablePan = false;
 
 controls.autoRotate = true;
-controls.autoRotateSpeed = 1.2;
+controls.autoRotateSpeed = 0.8;
 
-controls.minDistance = 4.5;
+controls.minDistance = 4.8;
 controls.maxDistance = 10;
 
 controls.maxPolarAngle = Math.PI * 0.85;
 controls.minPolarAngle = Math.PI * 0.15;
 
-// CENTER THE BOUQUET
-
-controls.target.set(0, 0, 0);
+controls.target.set(0, -0.1, 0);
 controls.update();
 
 // RESIZE
 
 function resize() {
-
   const width = holder.clientWidth;
   const height = holder.clientHeight;
 
@@ -517,7 +752,6 @@ function resize() {
   camera.updateProjectionMatrix();
 
   renderer.setSize(width, height);
-
 }
 
 window.addEventListener('resize', resize);
@@ -525,13 +759,9 @@ window.addEventListener('resize', resize);
 // ANIMATION
 
 function animate() {
-
   requestAnimationFrame(animate);
-
   controls.update();
-
   renderer.render(scene, camera);
-
 }
 
 animate();
