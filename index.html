@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>for my summer ♡</title>
+<title>for my summer</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
 
 :root {
   --sage: #8c9b7b;
   --dark: #53634d;
   --light: #e6eadc;
   --cream: #faf8ed;
-  --pink: #e8c9c4;
 }
 
 * {
@@ -25,7 +24,7 @@
 body {
   min-height: 100vh;
   background: var(--light);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Caveat', cursive;
   color: var(--dark);
   display: flex;
   justify-content: center;
@@ -43,7 +42,6 @@ body {
   border-radius: 22px;
   box-shadow: 0 10px 30px #69785b22;
   overflow: hidden;
-  position: relative;
 }
 
 .topbar {
@@ -51,14 +49,9 @@ body {
   padding: 13px 18px;
   border-bottom: 1px solid #c4cbb7;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  font-size: 13px;
-}
-
-.dots {
-  letter-spacing: 5px;
-  color: #89977a;
+  font-size: 23px;
 }
 
 .content {
@@ -81,22 +74,16 @@ body {
   display: block;
 }
 
-.cat {
-  font-size: 105px;
-  margin-bottom: 20px;
-  animation: bounce 2s infinite ease-in-out;
-}
-
 h1 {
-  font-family: 'Playfair Display', serif;
   color: var(--dark);
-  font-size: 32px;
+  font-size: 48px;
   margin-bottom: 15px;
+  font-weight: 700;
 }
 
 p {
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 25px;
+  line-height: 1.6;
 }
 
 button {
@@ -104,10 +91,10 @@ button {
   background: var(--sage);
   color: white;
   border-radius: 30px;
-  padding: 13px 27px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 14px;
-  font-weight: 800;
+  padding: 12px 27px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  font-weight: 600;
   margin-top: 25px;
   cursor: pointer;
   transition: .25s;
@@ -122,53 +109,22 @@ button:active {
   transform: scale(.95);
 }
 
-.decoration {
-  color: #a6b296;
-  font-size: 18px;
-  margin: 15px;
+.photo {
+  width: 100%;
+  max-width: 280px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #c4cbb7;
+  margin: 15px auto 20px;
+  display: block;
 }
 
 .subtitle {
-  font-size: 12px;
+  font-size: 21px;
   letter-spacing: 2px;
   color: #98a38a;
   margin-bottom: 18px;
-}
-
-/* BOUQUET */
-
-.bouquet {
-  background: #e9ecdf;
-  border-radius: 100px 100px 25px 25px;
-  width: 180px;
-  height: 185px;
-  margin: 10px auto 25px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  box-shadow: inset 0 -8px #d6ddca;
-}
-
-.flowers {
-  font-size: 49px;
-  letter-spacing: -12px;
-  position: relative;
-  z-index: 2;
-  margin-bottom: 3px;
-}
-
-.leaves {
-  font-size: 29px;
-  letter-spacing: 4px;
-}
-
-.ribbon {
-  position: absolute;
-  bottom: 17px;
-  color: #718365;
-  font-size: 35px;
 }
 
 /* LETTER */
@@ -179,65 +135,46 @@ button:active {
   border-radius: 12px;
   padding: 23px 20px;
   text-align: left;
-  font-size: 14px;
-  line-height: 1.95;
   box-shadow: 0 5px 15px #8b9a7520;
 }
 
 .letter h2 {
-  font-family: 'Playfair Display', serif;
   text-align: center;
-  font-size: 22px;
+  font-size: 32px;
   margin-bottom: 20px;
   color: var(--dark);
 }
 
 .letter p {
-  font-size: 13px;
-  line-height: 1.95;
+  font-size: 21px;
+  line-height: 1.65;
   white-space: pre-line;
 }
 
 .signature {
   text-align: right;
   margin-top: 20px;
-  font-family: 'Playfair Display', serif;
+  font-size: 27px;
   font-style: italic;
-}
-
-/* FLOATING HEARTS */
-
-.float {
-  position: fixed;
-  bottom: -30px;
-  pointer-events: none;
-  animation: rise 4s linear forwards;
-  z-index: 10;
-}
-
-@keyframes bounce {
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-110vh) rotate(30deg);
-    opacity: 0;
-  }
 }
 
 footer {
   color: #9aa68d;
-  font-size: 11px;
-  padding: 0 15px 20px;
+  font-size: 18px;
+  padding: 20px 15px;
   text-align: center;
 }
 
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
 
@@ -246,8 +183,7 @@ footer {
 <div class="container">
 
   <div class="topbar">
-    <span class="dots">● ● ●</span>
-    <span>♡ a little something ♡</span>
+    a little something for you
   </div>
 
   <div class="content">
@@ -256,26 +192,23 @@ footer {
 
     <div class="page active" id="page1">
 
-      <div class="cat">🐱🎀</div>
+      <!-- Replace with your photo -->
+      <img class="photo" src="photo1.jpg" alt="A little something">
 
-      <div class="decoration">✧ ˚ · .</div>
-
-      <p>i got u a little something baby ♡</p>
+      <p>i got u a little something baby</p>
 
       <button onclick="nextPage(2)">
-        okay baby ♡
+        okay baby
       </button>
 
     </div>
-
 
     <!-- PAGE 2 -->
 
     <div class="page" id="page2">
 
-      <div class="cat">🐈🌿</div>
-
-      <div class="decoration">♡ ✧ ♡</div>
+      <!-- Replace with your photo -->
+      <img class="photo" src="photo2.jpg" alt="A little surprise">
 
       <p>i made it just for u!</p>
 
@@ -285,43 +218,35 @@ footer {
 
     </div>
 
-
     <!-- PAGE 3 -->
 
     <div class="page" id="page3">
 
-      <div class="cat">😽💚</div>
+      <!-- Replace with your photo -->
+      <img class="photo" src="photo3.jpg" alt="Happy New Year">
 
       <h1>HAPPY NEW YEAR!</h1>
 
-      <p>another year with my favorite girl ♡</p>
-
-      <div class="decoration">
-        ✿ ❀ ✿ ❀ ✿
-      </div>
+      <p>another year with my favorite girl</p>
 
       <button onclick="nextPage(4)">
-        read ur message baby ♡
+        read ur message baby
       </button>
 
     </div>
 
-
-    <!-- PAGE 4: THE LETTER -->
+    <!-- PAGE 4 -->
 
     <div class="page" id="page4">
 
       <p class="subtitle">A LITTLE GIFT FOR YOU</p>
 
-      <div class="bouquet">
-        <div class="flowers">🤍🌼🤍</div>
-        <div class="leaves">🌿🌱🌿</div>
-        <div class="ribbon">🎀</div>
-      </div>
+      <!-- Replace with your bouquet photo -->
+      <img class="photo" src="bouquet.jpg" alt="A bouquet of flowers">
 
       <div class="letter">
 
-        <h2>to my baby, ♡</h2>
+        <h2>to my baby,</h2>
 
         <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
 
@@ -334,24 +259,23 @@ hopefully we’ll have a lot more memories to make and a lot less distance betwe
 i love you so much, summer. happy new year!</p>
 
         <div class="signature">
-          love, jul ♡
+          love, jul
         </div>
 
       </div>
 
       <button onclick="celebrate()">
-        sending u lots of love ♡
+        sending u lots of love
       </button>
 
       <footer>
-        made with love, just for you. 🌿
+        made with love, just for you.
       </footer>
 
     </div>
 
   </div>
 </div>
-
 
 <script>
 
@@ -373,28 +297,32 @@ function nextPage(number) {
 
 function celebrate() {
 
-  const symbols = ['💚','🌿','🤍','🌼','✨','🐾'];
+  const symbols = ['*', '+', '·', '♡'];
 
   for (let i = 0; i < 35; i++) {
 
     const item = document.createElement('div');
 
-    item.className = 'float';
-
-    item.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
-
+    item.style.position = 'fixed';
+    item.style.bottom = '-30px';
+    item.style.pointerEvents = 'none';
+    item.style.color = '#8c9b7b';
+    item.style.zIndex = '10';
     item.style.left = Math.random() * 100 + 'vw';
+    item.style.fontSize = (15 + Math.random() * 20) + 'px';
+    item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
-    item.style.fontSize =
-      (15 + Math.random() * 20) + 'px';
-
-    item.style.animationDuration =
-      (3 + Math.random() * 3) + 's';
+    item.animate([
+      { transform: 'translateY(0)', opacity: 1 },
+      { transform: 'translateY(-100vh)', opacity: 0 }
+    ], {
+      duration: 4000 + Math.random() * 2000,
+      easing: 'linear'
+    });
 
     document.body.appendChild(item);
 
-    setTimeout(() => item.remove(), 6000);
+    setTimeout(() => item.remove(), 6500);
 
   }
 
