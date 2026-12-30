@@ -601,82 +601,27 @@ addFrameBar(1.55, 0.16, 0, 0.995, 0.09);
 addFrameBar(1.55, 0.16, 0, -0.995, 0.09);
 addFrameBar(1.55, 0.14, 0, 0, 0.10);
 
-// PHOTO PLACEHOLDERS
+// ACTUAL PHOTOS
 
-function createPhotoPlaceholder(y) {
+function createPhoto(y, imagePath) {
 
-  const photo = new THREE.Group();
+  const texture = new THREE.TextureLoader().load(imagePath);
+  texture.colorSpace = THREE.SRGBColorSpace;
 
-  photo.position.set(0, y, 0.085);
-  photoFrame.add(photo);
-
-  const sky = new THREE.Mesh(
+  const photo = new THREE.Mesh(
     new THREE.PlaneGeometry(1.22, 0.78),
-    new THREE.MeshStandardMaterial({
-      color: '#e9e9dc',
-      roughness: 1
-    })
-  );
-
-  sky.position.z = 0.008;
-  photo.add(sky);
-
-  const hillShape = new THREE.Shape();
-
-  hillShape.moveTo(-0.61, -0.39);
-  hillShape.lineTo(-0.61, -0.12);
-  hillShape.quadraticCurveTo(-0.35, 0.18, -0.05, -0.10);
-  hillShape.quadraticCurveTo(0.25, 0.12, 0.61, -0.15);
-  hillShape.lineTo(0.61, -0.39);
-  hillShape.closePath();
-
-  const hills = new THREE.Mesh(
-    new THREE.ShapeGeometry(hillShape),
-    new THREE.MeshStandardMaterial({
-      color: '#b9c4ae',
-      roughness: 1,
-      side: THREE.DoubleSide
-    })
-  );
-
-  hills.position.z = 0.015;
-  photo.add(hills);
-
-  const foregroundShape = new THREE.Shape();
-
-  foregroundShape.moveTo(-0.61, -0.39);
-  foregroundShape.lineTo(-0.61, -0.27);
-  foregroundShape.quadraticCurveTo(-0.25, -0.05, 0.05, -0.30);
-  foregroundShape.quadraticCurveTo(0.35, -0.12, 0.61, -0.25);
-  foregroundShape.lineTo(0.61, -0.39);
-  foregroundShape.closePath();
-
-  const foreground = new THREE.Mesh(
-    new THREE.ShapeGeometry(foregroundShape),
-    new THREE.MeshStandardMaterial({
-      color: '#91a184',
-      roughness: 1,
-      side: THREE.DoubleSide
-    })
-  );
-
-  foreground.position.z = 0.02;
-  photo.add(foreground);
-
-  const sun = new THREE.Mesh(
-    new THREE.CircleGeometry(0.075, 24),
     new THREE.MeshBasicMaterial({
-      color: '#e7c98c'
+      map: texture
     })
   );
 
-  sun.position.set(0.38, 0.22, 0.025);
-  photo.add(sun);
+  photo.position.set(0, y, 0.105);
+  photoFrame.add(photo);
 
 }
 
-createPhotoPlaceholder(0.49);
-createPhotoPlaceholder(-0.49);
+createPhoto(0.49, 'images/photo1.jpeg');
+createPhoto(-0.49, 'images/photo2.jpeg');
 
 // PHOTO FRAME KICKSTAND
 
