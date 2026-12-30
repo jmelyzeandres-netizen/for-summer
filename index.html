@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -72,13 +73,113 @@ h1 {
   margin: 10px 0 25px;
 }
 
+/* LETTER PAPER */
+
 .letter {
-  background: #fffdf5;
-  border: 1px dashed #aab69a;
-  border-radius: 12px;
-  padding: 25px 20px;
-  box-shadow: 0 5px 15px #8b9a7520;
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 34px,
+      #dce2d3 35px,
+      transparent 36px
+    ),
+    #fffdf5;
+  border: 1px solid #d8d4c1;
+  padding: 28px 23px 30px;
+  box-shadow:
+    0 3px 5px #53634d12,
+    0 10px 20px #53634d18;
+  transform: rotate(-0.4deg);
 }
+
+/* LETTER TOP DETAILS */
+
+.letter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 18px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid #c9d1bd;
+}
+
+.letter-label {
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: #87947a;
+  text-transform: uppercase;
+  padding-top: 5px;
+}
+
+/* POSTAGE STAMP */
+
+.stamp {
+  width: 57px;
+  height: 68px;
+  border: 1px dashed #87977b;
+  background: #e9eddf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #657657;
+  transform: rotate(4deg);
+  position: relative;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #aab69a;
+}
+
+.stamp-flower {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.stamp-text {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+/* POSTMARK */
+
+.postmark {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: -8px;
+  margin-bottom: 23px;
+  color: #a2aa95;
+}
+
+.postmark-circle {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #a2aa95;
+  border-radius: 50%;
+}
+
+.postmark-lines {
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.postmark-lines span {
+  height: 1px;
+  background: #a2aa95;
+}
+
+/* LETTER CONTENT */
 
 .letter h2 {
   text-align: left;
@@ -102,6 +203,22 @@ h1 {
   font-style: italic;
 }
 
+.letter-bottom {
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid #d4dacb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9aa58e;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.letter-bottom span:last-child {
+  font-size: 20px;
+}
+
 footer {
   text-align: center;
   color: #9aa68d;
@@ -112,6 +229,10 @@ footer {
 @media (max-width: 380px) {
   #bouquet {
     height: 330px;
+  }
+
+  .letter {
+    padding: 23px 17px 25px;
   }
 
   .letter p {
@@ -145,7 +266,26 @@ footer {
   </div>
 
   <div class="letter">
-    <h2>to my baby,</h2>
+
+    <div class="letter-top">
+      <div class="letter-label">
+        to my baby
+      </div>
+
+      <div class="stamp">
+        <div class="stamp-flower">✿</div>
+        <div class="stamp-text">WITH LOVE</div>
+      </div>
+    </div>
+
+    <div class="postmark">
+      <div class="postmark-circle"></div>
+      <div class="postmark-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
 
     <p>i know we’re not spending the new year together, and i would’ve loved nothing more than to welcome it right beside you. but i’m really happy knowing that i still get to enter another year with you in my life.
 
@@ -160,6 +300,7 @@ i love you so much, summer. happy new year!</p>
     <div class="signature">
       love, jul
     </div>
+
   </div>
 
   <footer>
