@@ -83,7 +83,8 @@ body {
 .shooting-star {
   position:absolute;
   top:20%;
-  left:-100px;
+  right:-100px;
+  left:auto;
   width:90px;
   height:1px;
   background:linear-gradient(90deg,transparent,white);
@@ -93,10 +94,20 @@ body {
 }
 
 @keyframes shooting {
-  0%,70% {transform:translate(0,0) rotate(-25deg);opacity:0}
-  73% {opacity:1}
-  85% {transform:translate(110vw,40vh) rotate(-25deg);opacity:0}
-  100% {opacity:0}
+  0%,70% {
+    transform:translate(0,0) rotate(-25deg);
+    opacity:0;
+  }
+  73% {
+    opacity:1;
+  }
+  85% {
+    transform:translate(-110vw,40vh) rotate(-25deg);
+    opacity:0;
+  }
+  100% {
+    opacity:0;
+  }
 }
 
 /* MAIN PAGE */
@@ -700,7 +711,7 @@ i love you so much, baby.</div>
   </div>
 
   <footer>
-    made this just for you :3
+    anw, i made this just for you. sana nagustuhan mo :3
   </footer>
 
 </div>
