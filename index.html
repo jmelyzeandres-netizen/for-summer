@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,7 +84,6 @@ body {
   position:absolute;
   top:20%;
   right:-100px;
-  left:auto;
   width:90px;
   height:1px;
   background:linear-gradient(90deg,transparent,white);
@@ -97,16 +97,12 @@ body {
     transform:translate(0,0) rotate(-25deg);
     opacity:0;
   }
-  73% {
-    opacity:1;
-  }
+  73% {opacity:1}
   85% {
     transform:translate(-110vw,40vh) rotate(-25deg);
     opacity:0;
   }
-  100% {
-    opacity:0;
-  }
+  100% {opacity:0}
 }
 
 /* MAIN PAGE */
@@ -120,15 +116,6 @@ body {
   display:flex;
   flex-direction:column;
   align-items:center;
-}
-
-.top-label {
-  font-family:'Playfair Display',serif;
-  font-size:13px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:#b3c7e1;
-  margin-bottom:13px;
 }
 
 .main-title {
@@ -148,7 +135,7 @@ body {
   margin-bottom:12px;
 }
 
-/* INTERACTIVE BOUQUET */
+/* BOUQUET */
 
 .bouquet-section {
   width:100%;
@@ -172,6 +159,29 @@ body {
   display:block;
   width:100%;
   height:100%;
+}
+
+/* BOUQUET DESCRIPTION */
+
+.bouquet-description {
+  max-width:420px;
+  margin:18px auto 0;
+  padding:0 20px;
+  text-align:center;
+  color:#e5edf7;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  line-height:1.8;
+  letter-spacing:0.2px;
+  opacity:0.9;
+}
+
+.bouquet-description p {
+  margin:0 0 12px;
+}
+
+.bouquet-description p:last-child {
+  margin-bottom:0;
 }
 
 .instruction {
@@ -531,31 +541,34 @@ footer {
 
   <p class="subtitle">i did a little something hehe</p>
 
-  <!-- INTERACTIVE 3D BOUQUET -->
-
   <section class="bouquet-section">
     <div id="bouquet"></div>
 
     <div class="instruction">
-      drag to rotate · pinch to zoom
+      drag or pinch to zoom
+    </div>
+
+    <div class="bouquet-description">
+      <p>
+        they say that stargazer lilies give a message to always pursue our dreams,
+        reach higher goals, and never lose hope. they stand for persistence and success.
+      </p>
+
+      <p>
+        i made this bouquet of stargazers and asters (i tried dont judge welp),
+        and i hope this reminds you to keep believing in yourself, even when you're unsure of where life is taking you.
+        aayon din ang bituin sayo :))
+      </p>
     </div>
   </section>
 
-  <!-- ENVELOPE -->
-
   <div class="envelope-area">
     <div class="envelope" id="envelope" onclick="openLetter()">
-
       <div class="envelope-back"></div>
-
       <div class="mini-letter"></div>
-
       <div class="envelope-pocket"></div>
-
       <div class="envelope-flap"></div>
-
       <div class="seal">♡</div>
-
     </div>
   </div>
 
@@ -563,10 +576,7 @@ footer {
     tap the envelope to open
   </p>
 
-  <!-- LETTER -->
-
   <div class="letter-wrapper" id="letterWrapper">
-
     <div class="letter">
 
       <p class="letter-date">December 31, 2026</p>
@@ -591,17 +601,13 @@ i love you so much, baby.</div>
     </div>
   </div>
 
-  <!-- ENDING -->
-
   <div class="ending">
-
     <h2 class="ending-title">happy new year, summer baby!</h2>
 
     <p class="ending-text">
       sana masarap yung<br>
       press-on nails graham mo :p
     </p>
-
   </div>
 
   <footer>
@@ -617,7 +623,6 @@ i love you so much, baby.</div>
 const sky = document.getElementById('sky');
 
 for (let i=0; i<110; i++) {
-
   const star = document.createElement('div');
 
   star.className = 'star';
@@ -627,12 +632,10 @@ for (let i=0; i<110; i++) {
   star.style.animationDuration = (2+Math.random()*4)+'s';
 
   const size = 1+Math.random()*2.5;
-
   star.style.width = size+'px';
   star.style.height = size+'px';
 
   sky.appendChild(star);
-
 }
 
 // OPEN LETTER
@@ -640,7 +643,6 @@ for (let i=0; i<110; i++) {
 let opened = false;
 
 function openLetter() {
-
   if (opened) return;
 
   opened = true;
@@ -650,11 +652,9 @@ function openLetter() {
   const hint = document.getElementById('tapHint');
 
   envelope.classList.add('open');
-
   hint.textContent = 'ooooo a letter';
 
   setTimeout(() => {
-
     letter.style.display = 'block';
 
     requestAnimationFrame(() => {
@@ -671,7 +671,6 @@ function openLetter() {
     },350);
 
   },1300);
-
 }
 
 </script>
@@ -686,7 +685,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const holder = document.getElementById('bouquet');
 
 const scene = new THREE.Scene();
-scene.background = null;
 
 const camera = new THREE.PerspectiveCamera(
   38,
@@ -726,14 +724,28 @@ scene.add(softLight);
 
 // MATERIALS
 
-const white = new THREE.MeshStandardMaterial({
-  color:'#8fb8e8',
-  roughness:0.65
+const bluePetal = new THREE.MeshStandardMaterial({
+  color:'#8fc5f4',
+  roughness:0.58,
+  side:THREE.DoubleSide
 });
 
-const cream = new THREE.MeshStandardMaterial({
-  color:'#527fb8',
-  roughness:0.65
+const bluePetalLight = new THREE.MeshStandardMaterial({
+  color:'#c1e0ff',
+  roughness:0.58,
+  side:THREE.DoubleSide
+});
+
+const bluePetalDark = new THREE.MeshStandardMaterial({
+  color:'#649bd0',
+  roughness:0.62,
+  side:THREE.DoubleSide
+});
+
+const whitePetal = new THREE.MeshStandardMaterial({
+  color:'#fffefa',
+  roughness:0.62,
+  side:THREE.DoubleSide
 });
 
 const yellow = new THREE.MeshStandardMaterial({
@@ -762,6 +774,11 @@ const ribbonMaterial = new THREE.MeshStandardMaterial({
   roughness:0.7
 });
 
+const speckleMaterial = new THREE.MeshStandardMaterial({
+  color:'#416fa8',
+  roughness:0.7
+});
+
 // BOUQUET GROUP
 
 const bouquet = new THREE.Group();
@@ -769,61 +786,283 @@ scene.add(bouquet);
 
 bouquet.position.x = -0.85;
 
-// FLOWER CREATOR
+// CUSTOM CURVED PETAL GEOMETRY
+// Broad base, pointed tip and a gently cupped surface.
 
-function createFlower(x,y,z,size=1,type='daisy') {
+function createCurvedPetal(length,width,curl=0.12) {
+
+  const vertices = [];
+  const indices = [];
+  const rows = 20;
+  const columns = 12;
+
+  for (let i=0;i<=rows;i++) {
+
+    const t = i/rows;
+
+    const petalWidth =
+      width * Math.pow(Math.sin(Math.PI*t),0.72) *
+      (0.72 + 0.28*t);
+
+    for (let j=0;j<=columns;j++) {
+
+      const u = (j/columns)*2-1;
+
+      const x = u*petalWidth;
+      const y = t*length;
+
+      const z =
+        curl*t*t +
+        0.11*(1-u*u)*Math.sin(Math.PI*t) -
+        0.035*u*u;
+
+      vertices.push(x,y,z);
+    }
+  }
+
+  for (let i=0;i<rows;i++) {
+    for (let j=0;j<columns;j++) {
+
+      const a = i*(columns+1)+j;
+      const b = a+columns+1;
+
+      indices.push(a,b,a+1);
+      indices.push(b,b+1,a+1);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(vertices,3)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  return geometry;
+}
+
+// SMALL RAISED PETAL SPECKLES
+
+function addStargazerSpeckles(flower,angle,scale=1) {
+
+  const spots = [
+    [0.00,0.25],
+    [-0.10,0.31],
+    [0.10,0.34],
+    [-0.16,0.40],
+    [0.15,0.43],
+    [-0.07,0.48],
+    [0.07,0.52]
+  ];
+
+  spots.forEach(([x,y],i) => {
+
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(
+        i%3===0 ? 0.023 : 0.016,
+        8,8
+      ),
+      speckleMaterial
+    );
+
+    const rotatedX =
+      x*Math.cos(angle)-y*Math.sin(angle);
+
+    const rotatedY =
+      x*Math.sin(angle)+y*Math.cos(angle);
+
+    dot.position.set(
+      rotatedX*scale,
+      rotatedY*scale,
+      0.13*scale
+    );
+
+    flower.add(dot);
+  });
+}
+
+// STARGAZER LILY
+
+function createStargazer(x,y,z,size=1) {
 
   const flower = new THREE.Group();
 
   flower.position.set(x,y,z);
   flower.scale.setScalar(size);
 
-  const petalCount = type === 'tulip' ? 6 : 10;
+  // Two overlapping layers of three petals.
+  // This gives the bloom its full, open lily shape.
 
-  for (let i=0;i<petalCount;i++) {
+  for (let layer=0;layer<2;layer++) {
 
-    const angle = (i/petalCount)*Math.PI*2;
+    const count = 3;
 
-    const petal = new THREE.Mesh(
-      new THREE.SphereGeometry(1,16,12),
-      type === 'tulip' ? cream : white
-    );
+    for (let i=0;i<count;i++) {
 
-    const radius = type === 'tulip' ? 0.16 : 0.23;
+      const angle =
+        (i/count)*Math.PI*2 +
+        (layer===0 ? 0 : Math.PI/3);
 
-    petal.scale.set(
-      type === 'tulip' ? 0.14 : 0.105,
-      type === 'tulip' ? 0.25 : 0.085,
-      type === 'tulip' ? 0.20 : 0.25
-    );
+      const petal = new THREE.Mesh(
+        createCurvedPetal(
+          layer===0 ? 0.82 : 0.76,
+          layer===0 ? 0.29 : 0.27,
+          0.12
+        ),
+        layer===0
+          ? bluePetal
+          : (i%2===0 ? bluePetalLight : bluePetal)
+      );
 
-    petal.position.set(
-      Math.sin(angle)*radius,
-      type === 'tulip' ? 0.03 : 0,
-      Math.cos(angle)*radius
-    );
+      petal.rotation.z = -angle;
+      petal.position.z = layer===0 ? 0.015 : 0.055;
 
-    petal.rotation.y = angle;
-    petal.rotation.x = type === 'tulip' ? -0.25 : 0;
+      flower.add(petal);
 
-    flower.add(petal);
+      // Speckles are concentrated toward the inner half.
 
+      addStargazerSpeckles(
+        flower,
+        angle,
+        layer===0 ? 1 : 0.86
+      );
+    }
   }
 
+  // Slightly raised central cup.
+
   const center = new THREE.Mesh(
-    new THREE.SphereGeometry(
-      type === 'tulip' ? 0.12 : 0.105,
-      20,
-      20
-    ),
-    type === 'tulip' ? white : yellow
+    new THREE.SphereGeometry(0.14,24,18),
+    bluePetalDark
   );
 
-  center.position.y = 0.035;
+  center.scale.set(1,0.65,0.55);
+  center.position.z=0.13;
   flower.add(center);
 
-  bouquet.add(flower);
+  // Stamens with small golden anthers.
 
+  for (let i=0;i<6;i++) {
+
+    const angle=i/6*Math.PI*2;
+
+    const start = new THREE.Vector3(
+      Math.cos(angle)*0.045,
+      Math.sin(angle)*0.045,
+      0.18
+    );
+
+    const end = new THREE.Vector3(
+      Math.cos(angle)*0.16,
+      Math.sin(angle)*0.16,
+      0.29
+    );
+
+    const direction = new THREE.Vector3()
+      .subVectors(end,start);
+
+    const filament = new THREE.Mesh(
+      new THREE.CylinderGeometry(
+        0.009,0.012,direction.length(),8
+      ),
+      yellow
+    );
+
+    filament.position.copy(start)
+      .add(end)
+      .multiplyScalar(0.5);
+
+    filament.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0,1,0),
+      direction.clone().normalize()
+    );
+
+    flower.add(filament);
+
+    const anther = new THREE.Mesh(
+      new THREE.SphereGeometry(0.035,10,10),
+      yellow
+    );
+
+    anther.position.copy(end);
+    flower.add(anther);
+  }
+
+  bouquet.add(flower);
+}
+
+// WHITE ASTER
+
+function createAster(x,y,z,size=1) {
+
+  const flower = new THREE.Group();
+
+  flower.position.set(x,y,z);
+  flower.scale.setScalar(size);
+
+  // Narrow, numerous petals arranged in two layers.
+
+  for (let layer=0;layer<2;layer++) {
+
+    const count=18;
+
+    for (let i=0;i<count;i++) {
+
+      const angle =
+        (i/count)*Math.PI*2 +
+        (layer===0 ? 0 : Math.PI/18);
+
+      const petal = new THREE.Mesh(
+        createCurvedPetal(
+          layer===0 ? 0.43 : 0.37,
+          layer===0 ? 0.055 : 0.047,
+          0.035
+        ),
+        whitePetal
+      );
+
+      petal.rotation.z=-angle;
+      petal.position.z=layer===0 ? 0.02 : 0.055;
+
+      flower.add(petal);
+    }
+  }
+
+  // Golden pollen center.
+
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13,20,16),
+    yellow
+  );
+
+  center.scale.set(1,1,0.55);
+  center.position.z=0.10;
+  flower.add(center);
+
+  // Tiny pollen details.
+
+  for (let i=0;i<12;i++) {
+
+    const angle=i/12*Math.PI*2;
+
+    const pollen = new THREE.Mesh(
+      new THREE.SphereGeometry(0.018,8,8),
+      yellow
+    );
+
+    pollen.position.set(
+      Math.cos(angle)*0.085,
+      Math.sin(angle)*0.085,
+      0.17
+    );
+
+    flower.add(pollen);
+  }
+
+  bouquet.add(flower);
 }
 
 // STEM CREATOR
@@ -872,31 +1111,41 @@ function createStem(x,z,height,flowerY) {
       z*0.55
     );
 
-    leaf.rotation.z = i===0 ? -0.65 : 0.65;
+    leaf.rotation.z=i===0 ? -0.65 : 0.65;
 
     bouquet.add(leaf);
-
   }
-
 }
 
 // FLOWER ARRANGEMENT
 
-const flowers = [
-  [-0.75,1.15,0.0,0.85,'daisy'],
-  [0.00,1.75,0.0,0.95,'tulip'],
-  [0.72,1.2,0.0,0.85,'daisy'],
-  [-0.35,0.85,0.45,0.85,'tulip'],
-  [0.42,0.95,0.40,0.9,'daisy'],
-  [-0.95,0.65,-0.15,0.75,'daisy'],
-  [0.95,0.7,-0.1,0.75,'tulip'],
-  [0.0,1.15,-0.35,0.75,'daisy'],
-  [-0.55,1.55,-0.3,0.7,'tulip']
+const flowerPositions = [
+  // Main sky-blue stargazers
+
+  {x:-0.75,y:1.15,z:0.0,size:0.88,type:'stargazer'},
+  {x:0.00,y:1.75,z:0.0,size:0.95,type:'stargazer'},
+  {x:0.72,y:1.2,z:0.0,size:0.88,type:'stargazer'},
+
+  // Smaller white asters
+
+  {x:-0.35,y:0.85,z:0.45,size:0.65,type:'aster'},
+  {x:0.42,y:0.95,z:0.40,size:0.68,type:'aster'},
+  {x:-0.95,y:0.65,z:-0.15,size:0.65,type:'aster'},
+  {x:0.95,y:0.7,z:-0.1,size:0.65,type:'aster'},
+  {x:0.0,y:1.15,z:-0.35,size:0.62,type:'aster'},
+  {x:-0.55,y:1.55,z:-0.3,size:0.58,type:'aster'}
 ];
 
-flowers.forEach(([x,y,z,size,type]) => {
-  createStem(x,z,y,y);
-  createFlower(x,y,z,size,type);
+flowerPositions.forEach(f => {
+
+  createStem(f.x,f.z,f.y,f.y);
+
+  if (f.type==='stargazer') {
+    createStargazer(f.x,f.y,f.z,f.size);
+  } else {
+    createAster(f.x,f.y,f.z,f.size);
+  }
+
 });
 
 // INVERTED WRAPPER
@@ -934,10 +1183,9 @@ for (let i=0;i<2;i++) {
     0.88
   );
 
-  loop.rotation.z = i===0 ? -0.35 : 0.35;
+  loop.rotation.z=i===0 ? -0.35 : 0.35;
 
   bouquet.add(loop);
-
 }
 
 // RIBBON TAILS
@@ -955,10 +1203,9 @@ for (let i=0;i<2;i++) {
     0.9
   );
 
-  tail.rotation.z = i===0 ? -0.2 : 0.2;
+  tail.rotation.z=i===0 ? -0.2 : 0.2;
 
   bouquet.add(tail);
-
 }
 
 // PHOTO FRAME
@@ -966,8 +1213,8 @@ for (let i=0;i<2;i++) {
 const photoFrame = new THREE.Group();
 
 photoFrame.position.set(1.9,-1.125,0.1);
-photoFrame.rotation.x = -0.10;
-photoFrame.rotation.y = -0.12;
+photoFrame.rotation.x=-0.10;
+photoFrame.rotation.y=-0.12;
 
 bouquet.add(photoFrame);
 
@@ -1001,7 +1248,6 @@ function addFrameBar(width,height,x,y,z) {
 
   bar.position.set(x,y,z);
   photoFrame.add(bar);
-
 }
 
 addFrameBar(0.16,2.15,-0.695,0,0.09);
@@ -1012,25 +1258,24 @@ addFrameBar(1.55,0.14,0,0,0.10);
 
 // ACTUAL PHOTOS
 
-function createPhoto(y, imagePath) {
+function createPhoto(y,imagePath) {
 
   const texture = new THREE.TextureLoader().load(imagePath);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.colorSpace=THREE.SRGBColorSpace;
 
   const photo = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.22, 0.78),
+    new THREE.PlaneGeometry(1.22,0.78),
     new THREE.MeshBasicMaterial({
-      map: texture
+      map:texture
     })
   );
 
-  photo.position.set(0, y, 0.105);
+  photo.position.set(0,y,0.105);
   photoFrame.add(photo);
-
 }
 
-createPhoto(0.49, 'images/photo1.jpeg');
-createPhoto(-0.49, 'images/photo2.jpeg');
+createPhoto(0.49,'images/photo1.jpeg');
+createPhoto(-0.49,'images/photo2.jpeg');
 
 // PHOTO FRAME KICKSTAND
 
@@ -1098,7 +1343,6 @@ for (let i=0;i<2;i++) {
   );
 
   photoFrame.add(support);
-
 }
 
 // CREAM FLOOR / SHADOW
@@ -1152,7 +1396,6 @@ function resize() {
   camera.updateProjectionMatrix();
 
   renderer.setSize(width,height);
-
 }
 
 window.addEventListener('resize',resize);
@@ -1165,7 +1408,6 @@ function animate() {
 
   controls.update();
   renderer.render(scene,camera);
-
 }
 
 animate();
